@@ -3,771 +3,804 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Teaching portfolio of Samin Yasar, PhD student in Computer Science researching autonomous UAVs and VTOL systems, reinforcement learning, explainable AI, adversarial machine learning, and computer vision." />
-  <meta name="theme-color" content="#9e1b32" />
+  <meta name="description" content="Teaching portfolio of Samin Yasar, PhD student in Computer Science at The University of Alabama: teaching philosophy, teaching interests, a recorded teaching session, a class session plan, course materials, and selected publications." />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)" />
   <title>Samin Yasar | Teaching Portfolio</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%239e1b32'/%3E%3Cpath d='M20 20 44 44M44 20 20 44' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3Cg fill='none' stroke='white' stroke-width='3'%3E%3Ccircle cx='18' cy='18' r='8'/%3E%3Ccircle cx='46' cy='18' r='8'/%3E%3Ccircle cx='18' cy='46' r='8'/%3E%3Ccircle cx='46' cy='46' r='8'/%3E%3C/g%3E%3Crect x='26' y='26' width='12' height='12' rx='3' fill='white'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%239e1b32'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='29' text-anchor='middle' fill='white'%3ESY%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&display=swap" />
   <script>
-    // Runs before first paint: apply the saved theme and motion preference, and decide whether to show the pre-flight intro.
+    // Runs before first paint: apply the saved theme and animation preference (or the OS defaults).
     (function () {
       var root = document.documentElement;
-      var osDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      var osMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on';
       root.classList.add('js');
-      root.dataset.theme = osDark ? 'dark' : 'light';
-      root.dataset.motion = osMotion;
+      root.dataset.theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.dataset.motion = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on';
       try {
         var theme = localStorage.getItem('portfolio-theme');
         var motion = localStorage.getItem('portfolio-motion');
         if (theme === 'dark' || theme === 'light') root.dataset.theme = theme;
         if (motion === 'on' || motion === 'off') root.dataset.motion = motion;
-        if (root.dataset.motion === 'on' && !sessionStorage.getItem('preflight-done')) root.classList.add('preflight-on');
       } catch (error) { /* storage unavailable: keep OS preferences */ }
     })();
   </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Icons: paths from Lucide (ISC License), drawn once and reused with <use>. -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1" /><rect x="6" y="4" width="4" height="16" rx="1" /></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3 20 12 6 21Z" /></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7" /></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7" /></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" /></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" /><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" /><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" /></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><path d="M10 2h4M12 14l3-3" /><circle cx="12" cy="14" r="8" /></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0zM22 10v6M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" /></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8" /></symbol>
+  </svg>
+
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
-
-  <div class="preflight" id="preflight" aria-hidden="true">
-    <div class="preflight-card">
-      <div class="preflight-head"><span>SY-01</span><span>Pre-flight check</span></div>
-      <ol class="preflight-steps">
-        <li style="--i: 0"><span>IMU calibration</span><i></i><b>OK</b></li>
-        <li style="--i: 1"><span>GPS lock · 33.2140° N</span><i></i><b>OK</b></li>
-        <li style="--i: 2"><span>Perception stack</span><i></i><b>OK</b></li>
-        <li style="--i: 3"><span>Lesson plans loaded</span><i></i><b>OK</b></li>
-      </ol>
-      <div class="preflight-bar"><span></span></div>
-      <p class="preflight-status">Cleared for takeoff</p>
-    </div>
-  </div>
-
-  <canvas class="uav-background" id="uavBackground" aria-hidden="true"></canvas>
-
-  <div class="cursor-layer" id="cursorLayer" aria-hidden="true">
-    <div class="cursor-lock" id="cursorLock"><i></i><i></i><i></i><i></i><span class="cursor-lock-label" id="cursorLockLabel"></span></div>
-    <div class="cursor-reticle" id="cursorReticle"><span></span></div>
-    <div class="cursor-readout" id="cursorReadout"></div>
-  </div>
-
-  <aside class="altimeter" aria-hidden="true">
-    <span>ALT</span>
-    <div class="altimeter-scale">
-      <span class="altimeter-marker" id="altMarker"><b id="altValue">400</b></span>
-    </div>
-    <span>LZ</span>
-  </aside>
 
   <header class="site-header" id="top">
-    <a class="brand" href="#home" aria-label="Samin Yasar home">
-      <span class="brand-mark">SY</span>
-      <span class="brand-text">Samin Yasar</span>
-    </a>
-    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
-    <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
-      <a href="#about">About</a>
-      <a href="#teaching">Teaching</a>
-      <a href="#philosophy">Philosophy</a>
-      <a href="#research">Research</a>
-      <a href="#portfolio">Evidence</a>
-      <a href="#contact">Contact</a>
-      <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
-    </nav>
-    <button class="motion-toggle" id="motionToggle" type="button" aria-label="Animations" aria-pressed="true" title="Pause animations" data-magnetic>
-      <svg viewBox="-12 -12 24 24" aria-hidden="true">
-        <path class="mt-arm" d="M-6-6 6 6M6-6-6 6" />
-        <g transform="translate(-6 -6)"><circle r="4" /><path class="mt-blade" d="M-3.2 0H3.2" /></g>
-        <g transform="translate(6 -6)"><circle r="4" /><path class="mt-blade ccw" d="M-3.2 0H3.2" /></g>
-        <g transform="translate(6 6)"><circle r="4" /><path class="mt-blade" d="M-3.2 0H3.2" /></g>
-        <g transform="translate(-6 6)"><circle r="4" /><path class="mt-blade ccw" d="M-3.2 0H3.2" /></g>
-        <rect x="-2.2" y="-2.2" width="4.4" height="4.4" rx="1.2" />
-      </svg>
-    </button>
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch theme" data-magnetic>
-      <span class="theme-icon theme-sun" aria-hidden="true">☀</span>
-      <span class="theme-icon theme-moon" aria-hidden="true">☾</span>
-    </button>
+    <div class="container header-inner">
+      <a class="brand" href="#home">
+        <span class="brand-name">Samin Yasar</span>
+        <span class="brand-sub">Teaching Portfolio</span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="Primary">
+        <a href="#philosophy">Philosophy</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#evidence">Evidence</a>
+        <a href="#research">Research</a>
+        <a href="#contact">Contact</a>
+        <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+      </nav>
+      <div class="header-tools">
+        <button class="icon-button motion-toggle" id="motionToggle" type="button" aria-label="Animations" aria-pressed="true" title="Turn animations off">
+          <svg class="icon i-pause" aria-hidden="true"><use href="#i-pause" /></svg>
+          <svg class="icon i-play" aria-hidden="true"><use href="#i-play" /></svg>
+        </button>
+        <button class="icon-button theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+          <svg class="icon i-moon" aria-hidden="true"><use href="#i-moon" /></svg>
+          <svg class="icon i-sun" aria-hidden="true"><use href="#i-sun" /></svg>
+        </button>
+        <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="siteNav">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+        </button>
+      </div>
+    </div>
   </header>
 
   <main id="main">
-    <section class="hero section" id="home">
-      <div class="flight-scene" aria-hidden="true">
-        <svg class="flight-map" viewBox="0 0 1180 720" role="presentation">
-          <path class="flight-route" id="heroFlightRoute" d="M35,550 C165,420 275,520 390,390 S610,190 760,290 S980,460 1140,185" />
-          <circle class="waypoint waypoint-a" cx="390" cy="390" r="5" />
-          <circle class="waypoint waypoint-b" cx="760" cy="290" r="5" />
-          <circle class="waypoint waypoint-c" cx="1140" cy="185" r="5" />
-        </svg>
-        <span class="flight-label label-a">PERCEPTION</span>
-        <span class="flight-label label-b">DECISION</span>
-        <span class="flight-label label-c">CONTROL</span>
-      </div>
-
-      <div class="hero-copy reveal">
-        <p class="eyebrow">Teaching Portfolio • Computer Science</p>
-        <h1>I teach computing as a way to <span>reason, build, and question.</span></h1>
-        <p class="hero-lead">
-          I am <strong>Samin Yasar</strong>, a PhD student in Computer Science whose work spans
-          autonomous UAVs and VTOL systems, reinforcement learning, explainable AI, adversarial machine learning,
-          and computer vision.
-        </p>
-        <div class="hero-actions">
-          <a class="button primary" href="#teaching" data-magnetic>Explore my teaching</a>
-          <a class="button ghost" href="mailto:syasar@crimson.ua.edu" data-magnetic>Email me</a>
-        </div>
-        <div class="hero-meta" aria-label="Profile summary">
-          <div><span class="meta-number">5</span><span class="meta-label">Research areas</span></div>
-          <div><span class="meta-number">PhD</span><span class="meta-label">Computer Science</span></div>
-          <div><span class="meta-number">UA</span><span class="meta-label">Crimson community</span></div>
-        </div>
-      </div>
-
-      <div class="portrait-wrap reveal">
-        <div class="portrait-frame">
-          <img src="assets/samin-yasar.webp" alt="Portrait of Samin Yasar" />
-          <span class="portrait-scan" aria-hidden="true"></span>
-        </div>
-        <div class="portrait-note">
-          <span class="dot"></span>
-          Teaching • UAV Research • Responsible AI
-        </div>
-        <div class="uav-telemetry" aria-hidden="true">
-          <span class="telemetry-pulse"></span>
-          <div><strong>UAV / VTOL</strong><small>AUTONOMY ONLINE</small></div>
-        </div>
-      </div>
-
-      <div class="hud-strip reveal" aria-hidden="true">
-        <span>LAT <b>33.2140° N</b></span>
-        <span>LON <b>87.5391° W</b></span>
-        <span>HDG <b id="hudHeading">042°</b></span>
-        <span>ALT <b id="hudAlt">400 FT</b></span>
-        <span>CT <b id="hudClock">--:--:--</b></span>
-        <span class="hud-link"><i></i>LINK STABLE</span>
-      </div>
-    </section>
-
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <span>Perception</span><span>Planning</span><span>Control</span><span>Reinforcement learning</span><span>Explainable AI</span><span>Adversarial ML</span><span>Computer vision</span><span>VTOL transition</span><span>Responsible autonomy</span>
-        <span>Perception</span><span>Planning</span><span>Control</span><span>Reinforcement learning</span><span>Explainable AI</span><span>Adversarial ML</span><span>Computer vision</span><span>VTOL transition</span><span>Responsible autonomy</span>
-      </div>
-    </div>
-
-    <section class="section about" id="about">
-      <div class="section-heading reveal">
-        <p class="eyebrow">01 / About</p>
-        <h2>Learning complex ideas should feel rigorous, not inaccessible.</h2>
-      </div>
-      <div class="about-grid reveal">
-        <p class="large-copy">
-          My academic work sits at the intersection of intelligent systems and autonomous aerial systems, especially UAVs and VTOL platforms.
-          I am especially interested in how students move from mathematical and algorithmic ideas to
-          systems they can implement, test, explain, and evaluate critically.
-        </p>
-        <div class="about-card">
-          <h3>What shapes my classroom</h3>
-          <ul class="check-list">
-            <li>Connect theory to authentic engineering problems.</li>
-            <li>Make reasoning visible through discussion and explanation.</li>
-            <li>Use iterative experimentation instead of one-shot answers.</li>
-            <li>Emphasize responsible, interpretable, and robust AI systems.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="section teaching" id="teaching">
-      <div class="section-heading reveal">
-        <p class="eyebrow">02 / Teaching</p>
-        <h2>Teaching interests</h2>
-        <p>I am building a teaching practice around the areas where algorithms meet intelligent physical systems.</p>
-      </div>
-
-      <!-- Bento layout adapted from "Feature 10" by Mohammad Shehadeh (Hirael, MIT License). -->
-      <div class="bento">
-        <article class="bento-cell bento-quote reveal">
-          <p class="bento-kicker">Teaching through projects</p>
-          <blockquote>I favor assignments that ask students to build, diagnose, compare, and explain rather than only reproduce an expected result.</blockquote>
-          <footer class="bento-by">
-            <span class="bento-avatar" aria-hidden="true">SY</span>
-            <span><cite>Samin Yasar</cite><small>How I design coursework</small></span>
-          </footer>
-        </article>
-
-        <article class="bento-cell bento-metric reveal">
-          <p class="bento-kicker">Teaching areas</p>
-          <p class="bento-value">5</p>
-          <p class="bento-caption">where algorithms meet intelligent physical systems</p>
-        </article>
-
-        <article class="bento-cell bento-metric reveal">
-          <p class="bento-kicker">Weeks</p>
-          <p class="bento-value">14</p>
-          <p class="bento-caption">in my proposed autonomous aerial systems course</p>
-        </article>
-
-        <article class="bento-cell bento-feature reveal">
-          <div class="bento-feature-head">
-            <div>
-              <p class="bento-kicker">Signature area</p>
-              <h3>Autonomous UAV Systems</h3>
+    <!-- ======================= Introduction ======================= -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-text">
+            <p class="kicker reveal">Teaching Portfolio · Computer Science</p>
+            <h1 class="reveal" id="hero-title">Samin Yasar</h1>
+            <p class="hero-role reveal">PhD Student in Computer Science · The University of Alabama</p>
+            <p class="hero-statement reveal">I teach computing as a way to reason, build, and question.</p>
+            <p class="hero-lead reveal">
+              My research spans autonomous UAVs and VTOL systems, reinforcement learning, explainable AI, adversarial machine learning,
+              and computer vision. It shapes the problems I bring to the classroom: systems that must perceive, decide, and act under uncertainty.
+            </p>
+            <div class="hero-actions reveal">
+              <a class="btn btn-primary" href="#philosophy">Read my teaching philosophy</a>
+              <a class="btn btn-secondary" href="#evidence">View evidence of teaching</a>
             </div>
-            <a class="bento-action" href="#portfolio">See the course design <span aria-hidden="true">→</span></a>
           </div>
-          <p>Integrating perception, decision-making, control, and safety for UAV and VTOL platforms operating under uncertainty.</p>
-        </article>
-
-        <article class="bento-cell bento-list reveal">
-          <p class="bento-kicker">Also teaching</p>
-          <ul>
-            <li><strong>Artificial Intelligence &amp; Machine Learning</strong><span>Foundations of learning systems, model evaluation, generalization, and responsible use of AI.</span></li>
-            <li><strong>Reinforcement Learning</strong><span>Sequential decision-making, reward design, exploration, policy learning, and evaluation in simulated or embodied tasks.</span></li>
-            <li><strong>Computer Vision</strong><span>From image representation and perception pipelines to modern learning-based visual systems.</span></li>
-            <li><strong>Trustworthy &amp; Explainable AI</strong><span>Explainability, adversarial robustness, failure analysis, and the limits of model behavior.</span></li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section class="section philosophy" id="philosophy">
-      <div class="philosophy-panel reveal">
-        <span class="panel-tag" aria-hidden="true">MISSION BRIEF · 03</span>
-        <div>
-          <p class="eyebrow light">03 / Teaching Philosophy</p>
-          <h2>From “What is the answer?” to “How do we know?”</h2>
+          <figure class="hero-portrait reveal">
+            <img src="assets/samin-yasar.webp" alt="Portrait of Samin Yasar" width="420" height="525" />
+          </figure>
         </div>
-        <div class="philosophy-copy">
-          <p>
-            My teaching philosophy is centered on active, evidence-based learning. In computer science,
-            understanding is strongest when students can explain a concept, implement it, test it under
-            imperfect conditions, and defend the choices they made.
-          </p>
-          <p>
-            I want students to leave a course with both technical confidence and intellectual caution:
-            confidence to build intelligent systems, and caution to question assumptions, evaluate failure
-            modes, and recognize when an algorithm should not be trusted.
-          </p>
-        </div>
-      </div>
 
-      <div class="principles-grid">
-        <article class="principle reveal"><span>01</span><h3>Activate prior knowledge</h3><p>Start from what students already understand, then create clear bridges to new abstractions.</p></article>
-        <article class="principle reveal"><span>02</span><h3>Learn by doing</h3><p>Use coding, experiments, simulations, and structured problem solving to turn concepts into experience.</p></article>
-        <article class="principle reveal"><span>03</span><h3>Discuss decisions</h3><p>Ask students to explain tradeoffs, compare alternatives, and listen critically to other approaches.</p></article>
-        <article class="principle reveal"><span>04</span><h3>Reflect on failure</h3><p>Treat unexpected results as evidence to investigate, not simply mistakes to erase.</p></article>
-      </div>
-    </section>
-
-    <section class="section research" id="research">
-      <div class="section-heading reveal">
-        <p class="eyebrow">04 / Research</p>
-        <h2>Research that feeds the classroom</h2>
-        <p>My research interests give me a practical lens for teaching modern AI through autonomous UAV and VTOL systems.</p>
-      </div>
-
-      <div class="research-orbit reveal" aria-label="Research interests">
-        <div class="orbit-center">Autonomous<br/>UAV &amp; VTOL<br/>Systems</div>
-        <div class="orbit-item item-1">UAV / VTOL Autonomy</div>
-        <div class="orbit-item item-2">Reinforcement Learning</div>
-        <div class="orbit-item item-3">Explainable AI</div>
-        <div class="orbit-item item-4">Adversarial ML</div>
-        <div class="orbit-item item-5">Computer Vision</div>
-      </div>
-
-      <p class="research-note reveal">
-        In teaching, these areas naturally support case-based questions such as: What happens when a perception
-        model is wrong? How should an autonomous aircraft behave under uncertainty? How can we explain a learned
-        decision? And how do we evaluate robustness rather than only average performance?
-      </p>
-
-      <div class="pubs reveal">
-        <div class="pubs-head">
-          <h3>Selected publications</h3>
-          <a class="pubs-scholar" href="https://scholar.google.com/citations?user=RTR9yQcAAAAJ&amp;hl=en" target="_blank" rel="noopener">Full list on Google Scholar <span aria-hidden="true">↗</span></a>
-        </div>
-        <ol class="pubs-list">
-          <li>
-            <span class="pubs-year">2026</span>
-            <div>
-              <p class="pubs-title">Robustness Evaluation for Deep Reinforcement Learning-Based Fixed-Wing UAV Attitude Control under Adversarial Perturbations</p>
-              <p class="pubs-authors"><b>S Yasar</b>, A Alsharif, S Bhattacharyya, M Mahmoud</p>
-              <p class="pubs-venue">2026 IEEE 103rd Vehicular Technology Conference (VTC2026-Spring)</p>
-            </div>
-          </li>
-          <li>
-            <span class="pubs-year">2026</span>
-            <div>
-              <p class="pubs-title">Query-Free Adversarial Malware Generation Using Conditional Denoising Diffusion</p>
-              <p class="pubs-authors">H Mahmoud, <b>S Yasar</b>, MJ Khan, MN Mahmoud, A Alsharif</p>
-              <p class="pubs-venue">2026 IEEE 2nd International Conference on Secure IoT, Assured and Trusted…</p>
-            </div>
-          </li>
-          <li>
-            <span class="pubs-year">2025</span>
-            <div>
-              <p class="pubs-title">Assessing the Effectiveness of Supervised Learning Models in Predicting Risks of Diabetes and Cardiovascular Disease with Explainability Analysis</p>
-              <p class="pubs-authors">A Shafkat, K Parvin, <b>S Yasar</b>, MM Rahman, B Mallik, N Mumenin</p>
-              <p class="pubs-venue">International Conference on Data Science, AI and Applications</p>
-            </div>
-          </li>
-          <li>
-            <span class="pubs-year">2023</span>
-            <div>
-              <p class="pubs-title">Feature Techniques with a Custom Convolutional Model for Breast Tumor Surveillance in Mammograms</p>
-              <p class="pubs-authors">MT Mahmud, MS Islam, <b>S Yasar</b></p>
-              <p class="pubs-venue">Proceedings of Trends in Electronics and Health Informatics: TEHI 2023</p>
-            </div>
-          </li>
-          <li>
-            <span class="pubs-year">2023</span>
-            <div>
-              <p class="pubs-title">Multilevel voting models in cyber aggression detection for bangla texts</p>
-              <p class="pubs-authors"><b>S Yasar</b>, MMH Gazi, KS Alam</p>
-              <p class="pubs-venue">Applied Informatics for Industry 4</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section portfolio" id="portfolio">
-      <div class="section-heading reveal">
-        <p class="eyebrow">05 / Evidence</p>
-        <h2>Evidence of teaching practice</h2>
-        <p>Concrete learning activities, course materials, assessment choices, and feedback practices that show how I make computing rigorous and accessible.</p>
-      </div>
-
-      <h3 class="subhead reveal"><span>A</span>Teaching in action</h3>
-      <div class="teaching-video reveal">
-        <div class="tv-player">
-          <div class="tv-frame">
-            <video id="teachingVideo" controls preload="metadata" playsinline poster="assets/teaching-demo-poster.jpg">
-              <source src="assets/teaching-demo.mp4" type="video/mp4" />
-              <track kind="captions" src="assets/teaching-demo.en.vtt" srclang="en" label="English" default />
-              Your browser can’t play this video. <a href="assets/teaching-demo.mp4">Download it (MP4, 51 MB)</a>.
-            </video>
-            <span class="tv-rec" aria-hidden="true"><i></i>REC · 12:10</span>
-          </div>
-          <p class="tv-note">Recorded October 13, 2026 · University of Alabama · <a href="assets/teaching-demo.mp4" download>Download MP4 (51 MB)</a> · <a href="assets/teaching-demo-transcript.txt">Transcript</a></p>
-        </div>
-        <div class="tv-info">
-          <p class="panel-kicker">Teaching video · 12 minutes</p>
-          <h4>Supporting community: building a sense of belonging in college classrooms</h4>
-          <p>A short session drawing on Barkley and Major’s <cite>Engaged Teaching</cite> (chapter 8). A student persona, Maya, runs through every slide, so each idea is framed as something that changes how one student experiences the class. The session closes by asking the audience what they would change in their own classrooms.</p>
-          <h5 class="plan-label">Chapters</h5>
-          <ol class="tv-chapters">
-            <li><button type="button" data-time="0"><span>0:00</span>Supporting community</button></li>
-            <li><button type="button" data-time="105"><span>1:45</span>What makes a classroom a community?</button></li>
-            <li><button type="button" data-time="184"><span>3:04</span>Four components of classroom community</button></li>
-            <li><button type="button" data-time="308"><span>5:08</span>Why classroom community matters</button></li>
-            <li><button type="button" data-time="407"><span>6:47</span>Building community in practice</button></li>
-            <li><button type="button" data-time="521"><span>8:41</span>Creating “third places”</button></li>
-            <li><button type="button" data-time="605"><span>10:05</span>Community in online courses</button></li>
-            <li><button type="button" data-time="666"><span>11:06</span>A shared learning community</button></li>
-            <li><button type="button" data-time="698"><span>11:38</span>Belonging grows through shared practice</button></li>
+        <nav class="contents reveal" aria-label="Portfolio contents">
+          <p class="contents-label">In this portfolio</p>
+          <ol>
+            <li><a href="#philosophy"><span class="contents-num">01</span><span class="contents-title">Teaching philosophy</span><span class="contents-desc">Active, evidence-based learning</span></a></li>
+            <li><a href="#teaching"><span class="contents-num">02</span><span class="contents-title">Teaching interests</span><span class="contents-desc">Where algorithms meet physical systems</span></a></li>
+            <li><a href="#evidence"><span class="contents-num">03</span><span class="contents-title">Evidence of teaching</span><span class="contents-desc">Recorded session, class plan, materials</span></a></li>
+            <li><a href="#research"><span class="contents-num">04</span><span class="contents-title">Research &amp; publications</span><span class="contents-desc">How research informs the classroom</span></a></li>
+            <li><a href="#contact"><span class="contents-num">05</span><span class="contents-title">Contact</span><span class="contents-desc">Email and Google Scholar</span></a></li>
           </ol>
-        </div>
-      </div>
-
-      <h3 class="subhead reveal"><span>B</span>Signature practices</h3>
-      <div class="evidence-grid">
-        <article class="evidence-card reveal" data-tilt>
-          <span class="status">Learning design</span>
-          <span class="evidence-number">01</span>
-          <h3>Predict → Test → Explain</h3>
-          <p>Students predict model behavior, run a controlled experiment, and explain the result using evidence from the code and data.</p>
-          <ul><li>Builds conceptual reasoning</li><li>Surfaces misconceptions</li></ul>
-        </article>
-        <article class="evidence-card reveal" data-tilt>
-          <span class="status">Assessment</span>
-          <span class="evidence-number">02</span>
-          <h3>Process plus product</h3>
-          <p>Evaluation considers implementation, experimental design, technical communication, and evidence of iteration—not code output alone.</p>
-          <ul><li>Transparent criteria</li><li>Authentic project work</li></ul>
-        </article>
-        <article class="evidence-card reveal" data-tilt>
-          <span class="status">Inclusive practice</span>
-          <span class="evidence-number">03</span>
-          <h3>Multiple ways in</h3>
-          <p>Lectures connect diagrams, pseudocode, live demonstrations, and implementation so learners can approach new abstractions through several entry points.</p>
-          <ul><li>Low-floor starters</li><li>Scaffolded extension tasks</li></ul>
-        </article>
-        <article class="evidence-card reveal" data-tilt>
-          <span class="status">Reflection loop</span>
-          <span class="evidence-number">04</span>
-          <h3>Failure becomes evidence</h3>
-          <p>Debugging reflections ask students to identify assumptions, revise hypotheses, and document what changed after an unexpected result.</p>
-          <ul><li>Metacognitive reflection</li><li>Continuous improvement</li></ul>
-        </article>
-      </div>
-
-      <h3 class="subhead reveal"><span>C</span>Teaching artifacts</h3>
-      <div class="dossier reveal">
-        <div class="dossier-bar" aria-hidden="true">
-          <span><i></i>TEACHING_DOSSIER</span>
-          <span>4 FILES · COURSE MATERIALS</span>
-        </div>
-        <div class="dossier-tabs" role="tablist" aria-label="Teaching artifacts">
-          <button class="dossier-tab" type="button" role="tab" id="tab-course" aria-controls="panel-course" aria-selected="true"><span>01</span> Course design</button>
-          <button class="dossier-tab" type="button" role="tab" id="tab-lesson" aria-controls="panel-lesson" aria-selected="false" tabindex="-1"><span>02</span> Lesson plan</button>
-          <button class="dossier-tab" type="button" role="tab" id="tab-rubric" aria-controls="panel-rubric" aria-selected="false" tabindex="-1"><span>03</span> Assignment &amp; rubric</button>
-          <button class="dossier-tab" type="button" role="tab" id="tab-feedback" aria-controls="panel-feedback" aria-selected="false" tabindex="-1"><span>04</span> Feedback loop</button>
-          <span class="tab-indicator" aria-hidden="true"></span>
-        </div>
-
-        <div class="dossier-panel" role="tabpanel" id="panel-course" aria-labelledby="tab-course" tabindex="0">
-          <div class="panel-intro">
-            <p class="panel-kicker">Proposed course · 14 weeks · upper-level undergraduate / graduate</p>
-            <h4>Autonomous Aerial Systems: Perception, Learning &amp; Trust</h4>
-            <p>This proposed course teaches modern AI through one evolving system: an autonomous VTOL that must see, decide, act, and justify its behavior. Each phase adds a layer to the same project, so students experience how design choices compound.</p>
-          </div>
-          <div class="flight-plan-wrap">
-            <ol class="flight-plan">
-              <li><span class="fp-weeks">Weeks 1–4</span><strong>Perceive</strong><p>Sensors, image formation, and detection and tracking in aerial imagery.</p><em>Lab · Detect landing pads in drone footage</em></li>
-              <li><span class="fp-weeks">Weeks 5–8</span><strong>Decide</strong><p>Markov decision processes, value-based and policy-gradient RL, and reward design.</p><em>Lab · Train a hover-and-land policy in simulation</em></li>
-              <li><span class="fp-weeks">Weeks 9–11</span><strong>Act safely</strong><p>Control loops, VTOL transition, safety constraints, and the sim-to-real gap.</p><em>Lab · Stress-test a policy under wind and sensor noise</em></li>
-              <li><span class="fp-weeks">Weeks 12–14</span><strong>Trust</strong><p>Explainability, adversarial attacks on perception, and robustness evaluation.</p><em>Lab · Red-team a peer’s model, then write an explanation memo</em></li>
-            </ol>
-          </div>
-          <div class="panel-columns">
-            <div>
-              <h5>Course learning outcomes</h5>
-              <ol class="outcomes">
-                <li>Implement perception and decision modules for an autonomous UAV pipeline.</li>
-                <li>Design experiments that test robustness, not just average performance.</li>
-                <li>Explain a learned policy’s behavior using appropriate explainable-AI methods.</li>
-                <li>Critique the safety and ethical implications of deploying autonomous aircraft.</li>
-              </ol>
-            </div>
-            <div>
-              <h5>Assessment mix</h5>
-              <ul class="weights">
-                <li><span>Weekly labs</span><b>30%</b></li>
-                <li><span>Project milestones</span><b>35%</b></li>
-                <li><span>Explanation memo &amp; live demo</span><b>25%</b></li>
-                <li><span>Exit tickets &amp; reflections</span><b>10%</b></li>
-              </ul>
-              <p class="fine">Weighted toward process: three of the four components reward iteration and explanation, not only final output.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="dossier-panel" role="tabpanel" id="panel-lesson" aria-labelledby="tab-lesson" tabindex="0">
-          <div class="panel-intro">
-            <p class="panel-kicker">Sample lesson · 75 minutes · week 3 of the course</p>
-            <h4>“Can the drone trust what it sees?”</h4>
-            <p>Students investigate how a vision model’s confidence changes under blur, glare, and altitude, then design a safe fallback behavior for when perception becomes unreliable.</p>
-          </div>
-          <div class="panel-columns lesson-columns">
-            <div>
-              <h5>Learning objectives</h5>
-              <p class="fine first">By the end of the session, students will be able to:</p>
-              <ol class="outcomes">
-                <li><b>Explain</b> why a detector’s confidence score is not the probability that it is correct.</li>
-                <li><b>Predict</b> how image conditions change detection performance, then test that prediction.</li>
-                <li><b>Justify</b> a fallback behavior for a UAV when perception confidence drops.</li>
-              </ol>
-              <h5 class="spaced">Inclusive design</h5>
-              <ul class="check-list compact">
-                <li>Starter notebook with a low-floor path and an extension task on calibration curves.</li>
-                <li>Pairs swap driver and navigator roles halfway through the lab.</li>
-                <li>Each concept appears as a diagram, as pseudocode, and as a live run.</li>
-              </ul>
-            </div>
-            <div>
-              <h5>Run of show</h5>
-              <ol class="run-sheet">
-                <li><span class="rs-time">00–08</span><div><strong>Warm-up poll</strong><p>“Would you land on this pad?” Students vote on three aerial images and justify their choice.</p></div><em>Activate</em></li>
-                <li><span class="rs-time">08–20</span><div><strong>Mini-lecture + live demo</strong><p>Detection confidence and calibration, run live on drone footage.</p></div><em>Model</em></li>
-                <li><span class="rs-time">20–42</span><div><strong>Predict → Test → Explain lab</strong><p>Pairs predict accuracy under blur, glare, and altitude, run the notebook, and compare.</p></div><em>Practice</em></li>
-                <li><span class="rs-time">42–57</span><div><strong>Failure-map debrief</strong><p>Pairs share their biggest surprise; the class maps where and why the model fails.</p></div><em>Discuss</em></li>
-                <li><span class="rs-time">57–68</span><div><strong>Design challenge</strong><p>Hover, climb, or hand off to the pilot? Teams choose a fallback and defend it with evidence.</p></div><em>Apply</em></li>
-                <li><span class="rs-time">68–75</span><div><strong>Exit ticket</strong><p>One concept check plus “What is still muddy?”, read before the next class.</p></div><em>Reflect</em></li>
-              </ol>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table class="align-table">
-              <caption>Alignment: every objective has an activity and visible evidence of learning</caption>
-              <thead><tr><th scope="col">Objective</th><th scope="col">Activity</th><th scope="col">Evidence of learning</th></tr></thead>
-              <tbody>
-                <tr><td>Explain confidence vs. correctness</td><td>Warm-up poll, mini-lecture</td><td>Exit-ticket concept check</td></tr>
-                <tr><td>Predict and test performance</td><td>Predict → Test → Explain lab</td><td>Prediction sheet compared with measured results</td></tr>
-                <tr><td>Justify a fallback behavior</td><td>Design challenge</td><td>Team decision note that cites evidence</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="dossier-panel" role="tabpanel" id="panel-rubric" aria-labelledby="tab-rubric" tabindex="0">
-          <div class="panel-intro">
-            <p class="panel-kicker">Sample project · teams of 2–3 · weeks 6–14</p>
-            <h4>Teach a VTOL to land</h4>
-            <p>Teams train a reinforcement-learning landing policy in simulation, stress-test it under disturbances, and explain its behavior to a non-expert stakeholder. The rubric is shared on day one, and teams self-assess against it before each milestone.</p>
-          </div>
-          <ol class="milestones">
-            <li><b>M1</b><span>Week 6</span>Proposal &amp; hypothesis</li>
-            <li><b>M2</b><span>Week 8</span>Baseline policy</li>
-            <li><b>M3</b><span>Week 11</span>Robustness stress test</li>
-            <li><b>M4</b><span>Week 14</span>Explanation memo &amp; live demo</li>
-          </ol>
-          <div class="table-wrap">
-            <table class="rubric">
-              <caption>Analytic rubric (excerpt)</caption>
-              <thead><tr><th scope="col">Criterion</th><th scope="col">Developing</th><th scope="col">Proficient</th><th scope="col">Exemplary</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Implementation</th><td>Policy trains, but results are not reproducible.</td><td>Reproducible training with documented hyperparameters and seeds.</td><td>Modular code with ablations that isolate each design choice.</td></tr>
-                <tr><th scope="row">Experimental design</th><td>Reports a single average reward.</td><td>Compares against a baseline across multiple seeds.</td><td>Systematic stress tests (wind, noise, sensor dropout) with failure analysis.</td></tr>
-                <tr><th scope="row">Explanation</th><td>Describes what the policy does.</td><td>Explains why, using rollouts or explainable-AI evidence.</td><td>Tailors the explanation to a non-expert and states limitations honestly.</td></tr>
-                <tr><th scope="row">Reflection &amp; iteration</th><td>Lists problems encountered.</td><td>Links each revision to evidence.</td><td>Shows how failures reshaped the hypothesis and the next experiment.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="dossier-panel" role="tabpanel" id="panel-feedback" aria-labelledby="tab-feedback" tabindex="0">
-          <div class="panel-intro">
-            <p class="panel-kicker">Formative assessment · continuous improvement</p>
-            <h4>Collect → analyze → adjust → report back</h4>
-            <p>I treat my own teaching like a system under test: gather evidence from students often, change what the evidence says is not working, and tell students what changed and why.</p>
-          </div>
-          <div class="panel-columns">
-            <div>
-              <ol class="loop">
-                <li><b>Collect</b><span>Exit tickets every session; an anonymous Start / Stop / Continue survey at mid-semester.</span></li>
-                <li><b>Analyze</b><span>Sort responses by misconception and by theme before the next class.</span></li>
-                <li><b>Adjust</b><span>Open the next session by re-teaching the top two confusions with a fresh example.</span></li>
-                <li><b>Report back</b><span>Share survey themes with the class: what will change, what won’t, and why.</span></li>
-              </ol>
-              <p class="loop-note">↺ The cycle repeats every week</p>
-            </div>
-            <figure class="exit-ticket">
-              <figcaption>Exit ticket · Week 3</figcaption>
-              <ol>
-                <li>A detector reports 0.92 confidence on a landing pad in heavy glare. Should the UAV land? What else would you check?</li>
-                <li>What is still muddy for you after today?</li>
-              </ol>
-              <span class="ticket-stamp">2 min · anonymous</span>
-            </figure>
-          </div>
-          <ul class="instruments">
-            <li><b>Peer observation</b>Invite a colleague to observe a session with one specific focus question.</li>
-            <li><b>Reflection journal</b>After each session, note what worked, what didn’t, and one change for next time.</li>
-            <li><b>Assessment audit</b>Before the term begins, check every graded task against the course outcomes.</li>
-          </ul>
-        </div>
-      </div>
-
-      <h3 class="subhead reveal"><span>D</span>50-minute class plan</h3>
-      <div class="class-plan reveal">
-        <div class="panel-intro">
-          <p class="panel-kicker">Class session plan · 50 minutes · reinforcement learning unit</p>
-          <h4>Teaching a drone to land: MDPs and reward design</h4>
-          <p>This session follows a bookend–overlay–interleave structure. Retrieval practice opens the class, guided notes keep students writing through two short lecturettes, a think-pair-share breaks the lecture at its midpoint, and a lecture wrapper closes it by checking what students actually took away.</p>
-        </div>
-
-        <nav class="cp-timeline" aria-label="Class timeline">
-          <div class="cp-track">
-            <a class="cp-block" href="#cp-seg-1" data-cursor="00–05 · Update your classmate">
-              <span class="cp-layer activity"><span class="cp-strategy">Bookend</span><span class="cp-name">Update your classmate</span><span class="cp-min">00–05</span></span>
-            </a>
-            <a class="cp-block overlay" href="#cp-seg-2" data-cursor="05–20 · Guided notes + lecturette 1">
-              <span class="cp-layer activity"><span class="cp-strategy">Overlay</span><span class="cp-name">Guided notes</span><span class="cp-min">05–20</span></span>
-              <span class="cp-layer lecture"><span class="cp-strategy">Lecturette 1</span><span class="cp-name">Landing as an MDP</span></span>
-            </a>
-            <a class="cp-block" href="#cp-seg-3" data-cursor="20–25 · Think-pair-share">
-              <span class="cp-layer activity"><span class="cp-strategy">Interleave</span><span class="cp-name">Think-pair-share</span><span class="cp-min">20–25</span></span>
-            </a>
-            <a class="cp-block overlay" href="#cp-seg-4" data-cursor="25–40 · Guided notes + lecturette 2">
-              <span class="cp-layer activity"><span class="cp-strategy">Overlay</span><span class="cp-name">Guided notes</span><span class="cp-min">25–40</span></span>
-              <span class="cp-layer lecture"><span class="cp-strategy">Lecturette 2</span><span class="cp-name">Reward design &amp; reward hacking</span></span>
-            </a>
-            <a class="cp-block" href="#cp-seg-5" data-cursor="40–45 · Lecture wrapper">
-              <span class="cp-layer activity"><span class="cp-strategy">Bookend</span><span class="cp-name">Lecture wrapper</span><span class="cp-min">40–45</span></span>
-            </a>
-            <a class="cp-block flex" href="#cp-seg-6" data-cursor="45–50 · Flex time">
-              <span class="cp-layer"><span class="cp-strategy">Flex</span><span class="cp-name">Buffer</span><span class="cp-min">45–50</span></span>
-            </a>
-          </div>
-          <div class="cp-scale" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30</span><span>35</span><span>40</span><span>45</span><span>50 min</span></div>
         </nav>
-        <ul class="cp-legend">
-          <li class="activity">Student activity</li>
-          <li class="lecture">Instructor lecturette</li>
-          <li class="flex">Flex time</li>
+      </div>
+    </section>
+
+    <!-- ======================= 01 Teaching philosophy ======================= -->
+    <section class="section" id="philosophy" aria-labelledby="philosophy-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-label"><span>01</span>Teaching Philosophy</p>
+          <div>
+            <h2 id="philosophy-title">From “What is the answer?” to “How do we know?”</h2>
+            <p class="section-lede">Learning complex ideas should feel rigorous, not inaccessible.</p>
+          </div>
+        </header>
+
+        <div class="statement-grid">
+          <div class="statement reveal">
+            <p>
+              My teaching philosophy is centered on active, evidence-based learning. In computer science, understanding is strongest
+              when students can explain a concept, implement it, test it under imperfect conditions, and defend the choices they made.
+            </p>
+            <p>
+              My academic work sits at the intersection of intelligent systems and autonomous aerial systems, especially UAVs and VTOL
+              platforms. I am especially interested in how students move from mathematical and algorithmic ideas to systems they can
+              implement, test, explain, and evaluate critically.
+            </p>
+            <p>
+              I want students to leave a course with both technical confidence and intellectual caution: confidence to build intelligent
+              systems, and caution to question assumptions, evaluate failure modes, and recognize when an algorithm should not be trusted.
+            </p>
+          </div>
+          <aside class="aside-card reveal" aria-labelledby="classroom-title">
+            <h3 id="classroom-title">What shapes my classroom</h3>
+            <ul class="check-list">
+              <li>Connect theory to authentic engineering problems.</li>
+              <li>Make reasoning visible through discussion and explanation.</li>
+              <li>Use iterative experimentation instead of one-shot answers.</li>
+              <li>Emphasize responsible, interpretable, and robust AI systems.</li>
+            </ul>
+          </aside>
+        </div>
+
+        <h3 class="block-title reveal">Guiding principles</h3>
+        <ol class="principles reveal">
+          <li><span class="num">1</span><h4>Activate prior knowledge</h4><p>Start from what students already understand, then create clear bridges to new abstractions.</p></li>
+          <li><span class="num">2</span><h4>Learn by doing</h4><p>Use coding, experiments, simulations, and structured problem solving to turn concepts into experience.</p></li>
+          <li><span class="num">3</span><h4>Discuss decisions</h4><p>Ask students to explain tradeoffs, compare alternatives, and listen critically to other approaches.</p></li>
+          <li><span class="num">4</span><h4>Reflect on failure</h4><p>Treat unexpected results as evidence to investigate, not simply mistakes to erase.</p></li>
+        </ol>
+
+        <h3 class="block-title reveal">Philosophy in practice</h3>
+        <div class="practices reveal">
+          <article class="practice">
+            <p class="practice-label">Learning design</p>
+            <h4>Predict → Test → Explain</h4>
+            <p>Students predict model behavior, run a controlled experiment, and explain the result using evidence from the code and data.</p>
+            <ul aria-label="Outcomes"><li>Builds conceptual reasoning</li><li>Surfaces misconceptions</li></ul>
+          </article>
+          <article class="practice">
+            <p class="practice-label">Assessment</p>
+            <h4>Process plus product</h4>
+            <p>Evaluation considers implementation, experimental design, technical communication, and evidence of iteration, not code output alone.</p>
+            <ul aria-label="Outcomes"><li>Transparent criteria</li><li>Authentic project work</li></ul>
+          </article>
+          <article class="practice">
+            <p class="practice-label">Inclusive practice</p>
+            <h4>Multiple ways in</h4>
+            <p>Lectures connect diagrams, pseudocode, live demonstrations, and implementation so learners can approach new abstractions through several entry points.</p>
+            <ul aria-label="Outcomes"><li>Low-floor starters</li><li>Scaffolded extension tasks</li></ul>
+          </article>
+          <article class="practice">
+            <p class="practice-label">Reflection loop</p>
+            <h4>Failure becomes evidence</h4>
+            <p>Debugging reflections ask students to identify assumptions, revise hypotheses, and document what changed after an unexpected result.</p>
+            <ul aria-label="Outcomes"><li>Metacognitive reflection</li><li>Continuous improvement</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 02 Teaching interests ======================= -->
+    <section class="section alt" id="teaching" aria-labelledby="teaching-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-label"><span>02</span>Teaching Interests</p>
+          <div>
+            <h2 id="teaching-title">Where algorithms meet intelligent physical systems</h2>
+            <p class="section-lede">I am building a teaching practice around five areas, anchored by a signature course on autonomous aerial systems.</p>
+          </div>
+        </header>
+
+        <!-- Bento layout adapted from "Feature 10" by Mohammad Shehadeh (Hirael, MIT License), found on 21st.dev. -->
+        <div class="bento reveal">
+          <article class="bento-cell bento-quote">
+            <p class="bento-kicker">Teaching through projects</p>
+            <blockquote>I favor assignments that ask students to build, diagnose, compare, and explain rather than only reproduce an expected result.</blockquote>
+            <footer class="bento-by">
+              <img class="bento-avatar" src="assets/samin-yasar.webp" alt="" width="44" height="44" loading="lazy" />
+              <span><cite>Samin Yasar</cite><small>How I design coursework</small></span>
+            </footer>
+          </article>
+
+          <article class="bento-cell bento-metric">
+            <p class="bento-kicker">Teaching areas</p>
+            <p class="bento-value">5</p>
+            <p class="bento-caption">where algorithms meet intelligent physical systems</p>
+          </article>
+
+          <article class="bento-cell bento-metric">
+            <p class="bento-kicker">Weeks</p>
+            <p class="bento-value">14</p>
+            <p class="bento-caption">in my proposed autonomous aerial systems course</p>
+          </article>
+
+          <article class="bento-cell bento-feature">
+            <div class="bento-feature-head">
+              <div>
+                <p class="bento-kicker">Signature area</p>
+                <h3>Autonomous UAV Systems</h3>
+              </div>
+              <a class="text-link" href="#materials">See the course design <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></a>
+            </div>
+            <p>Integrating perception, decision-making, control, and safety for UAV and VTOL platforms operating under uncertainty.</p>
+          </article>
+
+          <article class="bento-cell bento-list">
+            <p class="bento-kicker">Also teaching</p>
+            <ul>
+              <li><strong>Artificial Intelligence &amp; Machine Learning</strong><span>Foundations of learning systems, model evaluation, generalization, and responsible use of AI.</span></li>
+              <li><strong>Reinforcement Learning</strong><span>Sequential decision-making, reward design, exploration, policy learning, and evaluation in simulated or embodied tasks.</span></li>
+              <li><strong>Computer Vision</strong><span>From image representation and perception pipelines to modern learning-based visual systems.</span></li>
+              <li><strong>Trustworthy &amp; Explainable AI</strong><span>Explainability, adversarial robustness, failure analysis, and the limits of model behavior.</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 03 Evidence of teaching ======================= -->
+    <section class="section" id="evidence" aria-labelledby="evidence-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-label"><span>03</span>Evidence of Teaching</p>
+          <div>
+            <h2 id="evidence-title">Evidence of teaching practice</h2>
+            <p class="section-lede">Concrete learning activities, course materials, assessment choices, and feedback practices that show how I make computing rigorous and accessible.</p>
+          </div>
+        </header>
+
+        <!-- "At a glance" row adapted from the stats-01 block in Calm UI (formerly Shadcn UI Blocks) by Akash Moradiya, MIT License, found on 21st.dev. -->
+        <ul class="glance reveal" aria-label="Evidence at a glance">
+          <li><a href="#video"><span class="glance-value">12<small>min</small></span><span class="glance-text">Recorded teaching session, with captions, a transcript, and chapter markers</span><span class="glance-link">Watch <svg class="icon" aria-hidden="true"><use href="#i-arrow-down" /></svg></span></a></li>
+          <li><a href="#class-plan"><span class="glance-value">50<small>min</small></span><span class="glance-text">Class session plan built from bookend, overlay, and interleave strategies</span><span class="glance-link">Read the plan <svg class="icon" aria-hidden="true"><use href="#i-arrow-down" /></svg></span></a></li>
+          <li><a href="#materials"><span class="glance-value">4<small>artifacts</small></span><span class="glance-text">Course design, lesson plan, project rubric, and formative feedback loop</span><span class="glance-link">Browse materials <svg class="icon" aria-hidden="true"><use href="#i-arrow-down" /></svg></span></a></li>
         </ul>
 
-        <div class="panel-columns">
+        <!-- 3.1 Recorded teaching session -->
+        <div class="subsection" id="video">
+          <div class="subsection-head reveal">
+            <span class="subsection-num">3.1</span>
+            <h3>Recorded teaching session</h3>
+          </div>
+          <div class="video-grid">
+            <div class="video-player reveal">
+              <div class="video-frame">
+                <video id="teachingVideo" controls preload="metadata" playsinline poster="assets/teaching-demo-poster.jpg">
+                  <source src="assets/teaching-demo.mp4" type="video/mp4" />
+                  <track kind="captions" src="assets/teaching-demo.en.vtt" srclang="en" label="English" default />
+                  Your browser can’t play this video. <a href="assets/teaching-demo.mp4">Download it (MP4, 51 MB)</a>.
+                </video>
+              </div>
+              <p class="video-meta">
+                <span>Recorded October 13, 2026 · The University of Alabama · 12:10</span>
+                <a href="assets/teaching-demo.mp4" download><svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>Download MP4 (51 MB)</a>
+                <a href="assets/teaching-demo-transcript.txt"><svg class="icon" aria-hidden="true"><use href="#i-file" /></svg>Transcript</a>
+              </p>
+            </div>
+            <div class="video-info reveal">
+              <p class="panel-kicker">Teaching video · 12 minutes</p>
+              <h4>Supporting community: building a sense of belonging in college classrooms</h4>
+              <p>A short session drawing on Barkley and Major’s <cite>Engaged Teaching</cite> (chapter 8). A student persona, Maya, runs through every slide, so each idea is framed as something that changes how one student experiences the class. The session closes by asking the audience what they would change in their own classrooms.</p>
+              <h5 class="label">Chapters</h5>
+              <ol class="chapters">
+                <li><button type="button" data-time="0"><span>0:00</span>Supporting community</button></li>
+                <li><button type="button" data-time="105"><span>1:45</span>What makes a classroom a community?</button></li>
+                <li><button type="button" data-time="184"><span>3:04</span>Four components of classroom community</button></li>
+                <li><button type="button" data-time="308"><span>5:08</span>Why classroom community matters</button></li>
+                <li><button type="button" data-time="407"><span>6:47</span>Building community in practice</button></li>
+                <li><button type="button" data-time="521"><span>8:41</span>Creating “third places”</button></li>
+                <li><button type="button" data-time="605"><span>10:05</span>Community in online courses</button></li>
+                <li><button type="button" data-time="666"><span>11:06</span>A shared learning community</button></li>
+                <li><button type="button" data-time="698"><span>11:38</span>Belonging grows through shared practice</button></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.2 Class session plan -->
+        <div class="subsection" id="class-plan">
+          <div class="subsection-head reveal">
+            <span class="subsection-num">3.2</span>
+            <h3>Class session plan</h3>
+          </div>
+          <div class="panel-intro reveal">
+            <p class="panel-kicker">50 minutes · reinforcement learning unit</p>
+            <h4>Teaching a drone to land: MDPs and reward design</h4>
+            <p>This session follows a bookend–overlay–interleave structure. Retrieval practice opens the class, guided notes keep students writing through two short lecturettes, a think-pair-share breaks the lecture at its midpoint, and a lecture wrapper closes it by checking what students actually took away.</p>
+          </div>
+
+          <nav class="cp-timeline reveal" aria-label="Class timeline">
+            <div class="cp-track">
+              <a class="cp-block" href="#cp-seg-1">
+                <span class="cp-layer activity"><span class="cp-strategy">Bookend</span><span class="cp-name">Update your classmate</span><span class="cp-min">00–05</span></span>
+              </a>
+              <a class="cp-block overlay" href="#cp-seg-2">
+                <span class="cp-layer activity"><span class="cp-strategy">Overlay</span><span class="cp-name">Guided notes</span><span class="cp-min">05–20</span></span>
+                <span class="cp-layer lecture"><span class="cp-strategy">Lecturette 1</span><span class="cp-name">Landing as an MDP</span></span>
+              </a>
+              <a class="cp-block" href="#cp-seg-3">
+                <span class="cp-layer activity"><span class="cp-strategy">Interleave</span><span class="cp-name">Think-pair-share</span><span class="cp-min">20–25</span></span>
+              </a>
+              <a class="cp-block overlay" href="#cp-seg-4">
+                <span class="cp-layer activity"><span class="cp-strategy">Overlay</span><span class="cp-name">Guided notes</span><span class="cp-min">25–40</span></span>
+                <span class="cp-layer lecture"><span class="cp-strategy">Lecturette 2</span><span class="cp-name">Reward design &amp; reward hacking</span></span>
+              </a>
+              <a class="cp-block" href="#cp-seg-5">
+                <span class="cp-layer activity"><span class="cp-strategy">Bookend</span><span class="cp-name">Lecture wrapper</span><span class="cp-min">40–45</span></span>
+              </a>
+              <a class="cp-block flex" href="#cp-seg-6">
+                <span class="cp-layer"><span class="cp-strategy">Flex</span><span class="cp-name">Buffer</span><span class="cp-min">45–50</span></span>
+              </a>
+            </div>
+            <div class="cp-scale" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30</span><span>35</span><span>40</span><span>45</span><span>50 min</span></div>
+          </nav>
+          <ul class="cp-legend reveal">
+            <li class="activity">Student activity</li>
+            <li class="lecture">Instructor lecturette</li>
+            <li class="flex">Flex time</li>
+          </ul>
+
+          <div class="panel-columns reveal">
+            <div>
+              <h5 class="label">Learning objectives</h5>
+              <p class="fine first">By the end of class, students will be able to:</p>
+              <ol class="outcomes">
+                <li><b>Formulate</b> a UAV landing task as an MDP by naming its states, actions, rewards, and discount factor.</li>
+                <li><b>Predict</b> how a sparse versus a shaped reward changes what a learning agent does.</li>
+                <li><b>Explain</b> how an agent can exploit a careless reward, and how shaping can prevent it.</li>
+              </ol>
+            </div>
+            <div>
+              <h5 class="label">Materials</h5>
+              <ul class="check-list compact">
+                <li>Two-part guided-notes handout, also posted as a fillable PDF.</li>
+                <li>Slides with a 60-second simulation clip of a drone gaming its reward.</li>
+                <li>Index cards, or a two-question LMS form, for the lecture wrapper.</li>
+                <li>A countdown timer on the projector for each activity.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Segment details: structure ported from "Experience Timeline" (timeline-01) in Calm UI, formerly Shadcn UI Blocks,
+               by Akash Moradiya (MIT License), found on 21st.dev. -->
+          <h5 class="label segments-label reveal">Segment by segment</h5>
+          <ol class="cp-segments">
+            <li class="cp-seg" id="cp-seg-1">
+              <span class="cp-dot" aria-hidden="true"></span>
+              <div class="cp-body reveal">
+                <p class="cp-kind"><span class="cp-icon" aria-hidden="true"><svg class="icon"><use href="#i-bookmark" /></svg></span>Bookend</p>
+                <div>
+                  <h5>Update your classmate</h5>
+                  <p class="cp-when"><svg class="icon" aria-hidden="true"><use href="#i-clock" /></svg>Minutes 00–05</p>
+                </div>
+                <p class="cp-purpose">Retrieve the previous class before adding anything new, and surface gaps early.</p>
+                <dl class="cp-roles">
+                  <dt>Students</dt><dd>In pairs, Partner A has 90 seconds to explain last class’s big idea, tracking a landing pad across video frames. Partner B adds one detail A missed and writes down one open question.</dd>
+                  <dt>Instructor</dt><dd>Circulates and listens for misconceptions, calls on two pairs for their questions, then bridges to today: “The drone can now see the pad. How should it decide what to do next?”</dd>
+                </dl>
+                <p class="cp-evidence"><b>Evidence</b>The questions pairs raise, and recurring gaps noted for the wrapper.</p>
+                <ul class="badges" aria-label="Techniques"><li>Retrieval practice</li><li>Peer explanation</li></ul>
+              </div>
+            </li>
+
+            <li class="cp-seg has-notes" id="cp-seg-2">
+              <span class="cp-dot" aria-hidden="true"></span>
+              <div class="cp-body reveal">
+                <p class="cp-kind"><span class="cp-icon" aria-hidden="true"><svg class="icon"><use href="#i-layers" /></svg></span>Overlay</p>
+                <div>
+                  <h5>Guided notes over lecturette 1: landing as an MDP</h5>
+                  <p class="cp-when"><svg class="icon" aria-hidden="true"><use href="#i-clock" /></svg>Minutes 05–20</p>
+                </div>
+                <p class="cp-purpose">Give students a scaffold for the key structure while they listen, so their attention goes to ideas rather than transcription.</p>
+                <dl class="cp-roles">
+                  <dt>Lecturette</dt><dd>The agent–environment loop and the MDP tuple (S, A, P, R, γ), applied to landing: altitude, velocity, pad offset, and battery as state; thrust commands as actions; wind making transitions stochastic.</dd>
+                  <dt>Students</dt><dd>Fill in part 1 of the guided notes. The instructor pauses twice for 60 seconds so students can complete blanks and check them with a neighbor.</dd>
+                </dl>
+                <p class="cp-evidence"><b>Evidence</b>A quick scan of notes during each pause, and one blank answered aloud by a volunteer.</p>
+                <ul class="badges" aria-label="Techniques"><li>Guided notes</li><li>Lecturette</li><li>Check with a neighbor</li></ul>
+              </div>
+              <figure class="handout reveal">
+                <figcaption>Guided notes · Part 1</figcaption>
+                <ol>
+                  <li>An MDP is the tuple (S, A, P, R, <span class="blank" role="img" aria-label="blank"></span>).</li>
+                  <li>Three useful state variables for the landing drone: <span class="blank" role="img" aria-label="blank"></span>, <span class="blank" role="img" aria-label="blank"></span>, <span class="blank" role="img" aria-label="blank"></span>.</li>
+                  <li>Wind makes the transition function <span class="blank" role="img" aria-label="blank"></span> rather than deterministic.</li>
+                  <li>A discount factor close to 1 means the agent values <span class="blank" role="img" aria-label="blank"></span> rewards.</li>
+                </ol>
+                <div class="sketch-box">Sketch the agent–environment loop and mark where the reward enters.</div>
+              </figure>
+            </li>
+
+            <li class="cp-seg" id="cp-seg-3">
+              <span class="cp-dot" aria-hidden="true"></span>
+              <div class="cp-body reveal">
+                <p class="cp-kind"><span class="cp-icon" aria-hidden="true"><svg class="icon"><use href="#i-users" /></svg></span>Interleave</p>
+                <div>
+                  <h5>Think-pair-share</h5>
+                  <p class="cp-when"><svg class="icon" aria-hidden="true"><use href="#i-clock" /></svg>Minutes 20–25</p>
+                </div>
+                <p class="cp-purpose">Apply the MDP framing to a concrete case, and set up the problem the second lecturette solves.</p>
+                <dl class="cp-roles">
+                  <dt>Prompt</dt><dd>“The drone earns +100 for a safe landing and 0 for everything else. Predict what it does during its first 1,000 training episodes, and explain why.”</dd>
+                  <dt>Students</dt><dd>Think alone and write a prediction (1 min), compare with a partner (2 min), then two or three randomly chosen pairs share (2 min).</dd>
+                  <dt>Instructor</dt><dd>Tallies the predictions on the board (crashes, drifts randomly, learns to land) and leaves the tally up for lecturette 2.</dd>
+                </dl>
+                <p class="cp-evidence"><b>Evidence</b>Written predictions in the guided-notes margin, and the class tally.</p>
+                <ul class="badges" aria-label="Techniques"><li>Think-pair-share</li><li>Prediction</li></ul>
+              </div>
+            </li>
+
+            <li class="cp-seg has-notes" id="cp-seg-4">
+              <span class="cp-dot" aria-hidden="true"></span>
+              <div class="cp-body reveal">
+                <p class="cp-kind"><span class="cp-icon" aria-hidden="true"><svg class="icon"><use href="#i-layers" /></svg></span>Overlay</p>
+                <div>
+                  <h5>Guided notes over lecturette 2: reward design and reward hacking</h5>
+                  <p class="cp-when"><svg class="icon" aria-hidden="true"><use href="#i-clock" /></svg>Minutes 25–40</p>
+                </div>
+                <p class="cp-purpose">Show why the sparse reward from the think-pair-share learns so slowly, and why a careless fix can be worse.</p>
+                <dl class="cp-roles">
+                  <dt>Lecturette</dt><dd>Sparse versus shaped rewards; a 60-second clip of a drone, rewarded for being near the pad, that learns to hover just above it forever; the fix: potential-based shaping, which rewards progress without changing the optimal policy, plus a small time penalty.</dd>
+                  <dt>Students</dt><dd>Fill in part 2 of the guided notes, then return to their think-pair-share prediction and mark whether it held up.</dd>
+                </dl>
+                <p class="cp-evidence"><b>Evidence</b>Corrected predictions, and a show-of-hands check after the clip: “Why doesn’t it land?”</p>
+                <ul class="badges" aria-label="Techniques"><li>Guided notes</li><li>Lecturette</li><li>Video case</li></ul>
+              </div>
+              <figure class="handout reveal">
+                <figcaption>Guided notes · Part 2</figcaption>
+                <ol>
+                  <li>Sparse reward: the agent is rewarded only when <span class="blank" role="img" aria-label="blank"></span>.</li>
+                  <li>Shaped reward: extra signal for <span class="blank" role="img" aria-label="blank"></span>.</li>
+                  <li>In the clip, the drone <span class="blank" role="img" aria-label="blank"></span> instead of landing because <span class="blank" role="img" aria-label="blank"></span>.</li>
+                  <li>Potential-based shaping rewards the change in <span class="blank" role="img" aria-label="blank"></span>, so the optimal policy stays the same.</li>
+                  <li>Rule of thumb: reward the outcome you want, not <span class="blank" role="img" aria-label="blank"></span>.</li>
+                </ol>
+              </figure>
+            </li>
+
+            <li class="cp-seg" id="cp-seg-5">
+              <span class="cp-dot" aria-hidden="true"></span>
+              <div class="cp-body reveal">
+                <p class="cp-kind"><span class="cp-icon" aria-hidden="true"><svg class="icon"><use href="#i-bookmark" /></svg></span>Bookend</p>
+                <div>
+                  <h5>Lecture wrapper</h5>
+                  <p class="cp-when"><svg class="icon" aria-hidden="true"><use href="#i-clock" /></svg>Minutes 40–45</p>
+                </div>
+                <p class="cp-purpose">Check whether what students took away matches what mattered, and build the habit of monitoring their own understanding.</p>
+                <dl class="cp-roles">
+                  <dt>Students</dt><dd>On an index card, write the three most important ideas from today and one question that is still open (3 min). Then compare with the instructor’s list: circle the matches and star anything missed.</dd>
+                  <dt>Instructor</dt><dd>Reveals a top three (2 min): a task becomes RL-ready once S, A, R, and γ are named; sparse rewards make learning slow, and shaping helps; an agent optimizes the reward you wrote, not the one you meant.</dd>
+                </dl>
+                <p class="cp-evidence"><b>Evidence</b>The collected cards show which ideas landed. Mismatches become the topic of the next class’s “Update your classmate”.</p>
+                <ul class="badges" aria-label="Techniques"><li>Lecture wrapper</li><li>Metacognition</li></ul>
+              </div>
+            </li>
+
+            <li class="cp-seg" id="cp-seg-6">
+              <span class="cp-dot" aria-hidden="true"></span>
+              <div class="cp-body reveal">
+                <p class="cp-kind"><span class="cp-icon" aria-hidden="true"><svg class="icon"><use href="#i-timer" /></svg></span>Flex</p>
+                <div>
+                  <h5>Flex time</h5>
+                  <p class="cp-when"><svg class="icon" aria-hidden="true"><use href="#i-clock" /></svg>Minutes 45–50</p>
+                </div>
+                <p class="cp-purpose">The five activities total 45 minutes. The last five absorb transitions and overruns, so the closing wrapper is never cut.</p>
+                <dl class="cp-roles">
+                  <dt>If time is short</dt><dd>Drop the second notes pause in lecturette 1, never the think-pair-share or the wrapper.</dd>
+                  <dt>If time is left</dt><dd>Remind teams of the next project milestone and take individual questions.</dd>
+                </dl>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- 3.3 Course materials -->
+        <div class="subsection" id="materials">
+          <div class="subsection-head reveal">
+            <span class="subsection-num">3.3</span>
+            <h3>Course materials</h3>
+          </div>
+          <div class="dossier reveal">
+            <div class="dossier-tabs" role="tablist" aria-label="Course materials">
+              <button class="dossier-tab" type="button" role="tab" id="tab-course" aria-controls="panel-course" aria-selected="true"><span>A</span>Course design</button>
+              <button class="dossier-tab" type="button" role="tab" id="tab-lesson" aria-controls="panel-lesson" aria-selected="false" tabindex="-1"><span>B</span>Lesson plan</button>
+              <button class="dossier-tab" type="button" role="tab" id="tab-rubric" aria-controls="panel-rubric" aria-selected="false" tabindex="-1"><span>C</span>Project &amp; rubric</button>
+              <button class="dossier-tab" type="button" role="tab" id="tab-feedback" aria-controls="panel-feedback" aria-selected="false" tabindex="-1"><span>D</span>Feedback loop</button>
+              <span class="tab-indicator" aria-hidden="true"></span>
+            </div>
+
+            <div class="dossier-panel" role="tabpanel" id="panel-course" aria-labelledby="tab-course" tabindex="0">
+              <div class="panel-intro">
+                <p class="panel-kicker">Proposed course · 14 weeks · upper-level undergraduate / graduate</p>
+                <h4>Autonomous Aerial Systems: Perception, Learning &amp; Trust</h4>
+                <p>This proposed course teaches modern AI through one evolving system: an autonomous VTOL that must see, decide, act, and justify its behavior. Each phase adds a layer to the same project, so students experience how design choices compound.</p>
+              </div>
+              <ol class="phases">
+                <li><span class="phase-weeks">Weeks 1–4</span><strong>Perceive</strong><p>Sensors, image formation, and detection and tracking in aerial imagery.</p><em>Lab · Detect landing pads in drone footage</em></li>
+                <li><span class="phase-weeks">Weeks 5–8</span><strong>Decide</strong><p>Markov decision processes, value-based and policy-gradient RL, and reward design.</p><em>Lab · Train a hover-and-land policy in simulation</em></li>
+                <li><span class="phase-weeks">Weeks 9–11</span><strong>Act safely</strong><p>Control loops, VTOL transition, safety constraints, and the sim-to-real gap.</p><em>Lab · Stress-test a policy under wind and sensor noise</em></li>
+                <li><span class="phase-weeks">Weeks 12–14</span><strong>Trust</strong><p>Explainability, adversarial attacks on perception, and robustness evaluation.</p><em>Lab · Red-team a peer’s model, then write an explanation memo</em></li>
+              </ol>
+              <div class="panel-columns">
+                <div>
+                  <h5 class="label">Course learning outcomes</h5>
+                  <ol class="outcomes">
+                    <li>Implement perception and decision modules for an autonomous UAV pipeline.</li>
+                    <li>Design experiments that test robustness, not just average performance.</li>
+                    <li>Explain a learned policy’s behavior using appropriate explainable-AI methods.</li>
+                    <li>Critique the safety and ethical implications of deploying autonomous aircraft.</li>
+                  </ol>
+                </div>
+                <div>
+                  <h5 class="label">Assessment mix</h5>
+                  <ul class="weights">
+                    <li><span>Weekly labs</span><b>30%</b></li>
+                    <li><span>Project milestones</span><b>35%</b></li>
+                    <li><span>Explanation memo &amp; live demo</span><b>25%</b></li>
+                    <li><span>Exit tickets &amp; reflections</span><b>10%</b></li>
+                  </ul>
+                  <p class="fine">Weighted toward process: three of the four components reward iteration and explanation, not only final output.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="dossier-panel" role="tabpanel" id="panel-lesson" aria-labelledby="tab-lesson" tabindex="0">
+              <div class="panel-intro">
+                <p class="panel-kicker">Sample lesson · 75 minutes · week 3 of the course</p>
+                <h4>“Can the drone trust what it sees?”</h4>
+                <p>Students investigate how a vision model’s confidence changes under blur, glare, and altitude, then design a safe fallback behavior for when perception becomes unreliable.</p>
+              </div>
+              <div class="panel-columns lesson-columns">
+                <div>
+                  <h5 class="label">Learning objectives</h5>
+                  <p class="fine first">By the end of the session, students will be able to:</p>
+                  <ol class="outcomes">
+                    <li><b>Explain</b> why a detector’s confidence score is not the probability that it is correct.</li>
+                    <li><b>Predict</b> how image conditions change detection performance, then test that prediction.</li>
+                    <li><b>Justify</b> a fallback behavior for a UAV when perception confidence drops.</li>
+                  </ol>
+                  <h5 class="label spaced">Inclusive design</h5>
+                  <ul class="check-list compact">
+                    <li>Starter notebook with a low-floor path and an extension task on calibration curves.</li>
+                    <li>Pairs swap driver and navigator roles halfway through the lab.</li>
+                    <li>Each concept appears as a diagram, as pseudocode, and as a live run.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h5 class="label">Run of show</h5>
+                  <ol class="run-sheet">
+                    <li><span class="rs-time">00–08</span><div><strong>Warm-up poll</strong><p>“Would you land on this pad?” Students vote on three aerial images and justify their choice.</p></div><em>Activate</em></li>
+                    <li><span class="rs-time">08–20</span><div><strong>Mini-lecture + live demo</strong><p>Detection confidence and calibration, run live on drone footage.</p></div><em>Model</em></li>
+                    <li><span class="rs-time">20–42</span><div><strong>Predict → Test → Explain lab</strong><p>Pairs predict accuracy under blur, glare, and altitude, run the notebook, and compare.</p></div><em>Practice</em></li>
+                    <li><span class="rs-time">42–57</span><div><strong>Failure-map debrief</strong><p>Pairs share their biggest surprise; the class maps where and why the model fails.</p></div><em>Discuss</em></li>
+                    <li><span class="rs-time">57–68</span><div><strong>Design challenge</strong><p>Hover, climb, or hand off to the pilot? Teams choose a fallback and defend it with evidence.</p></div><em>Apply</em></li>
+                    <li><span class="rs-time">68–75</span><div><strong>Exit ticket</strong><p>One concept check plus “What is still muddy?”, read before the next class.</p></div><em>Reflect</em></li>
+                  </ol>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="align-table">
+                  <caption>Alignment: every objective has an activity and visible evidence of learning</caption>
+                  <thead><tr><th scope="col">Objective</th><th scope="col">Activity</th><th scope="col">Evidence of learning</th></tr></thead>
+                  <tbody>
+                    <tr><td>Explain confidence vs. correctness</td><td>Warm-up poll, mini-lecture</td><td>Exit-ticket concept check</td></tr>
+                    <tr><td>Predict and test performance</td><td>Predict → Test → Explain lab</td><td>Prediction sheet compared with measured results</td></tr>
+                    <tr><td>Justify a fallback behavior</td><td>Design challenge</td><td>Team decision note that cites evidence</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="dossier-panel" role="tabpanel" id="panel-rubric" aria-labelledby="tab-rubric" tabindex="0">
+              <div class="panel-intro">
+                <p class="panel-kicker">Sample project · teams of 2–3 · weeks 6–14</p>
+                <h4>Teach a VTOL to land</h4>
+                <p>Teams train a reinforcement-learning landing policy in simulation, stress-test it under disturbances, and explain its behavior to a non-expert stakeholder. The rubric is shared on day one, and teams self-assess against it before each milestone.</p>
+              </div>
+              <ol class="milestones">
+                <li><b>M1</b><span>Week 6</span>Proposal &amp; hypothesis</li>
+                <li><b>M2</b><span>Week 8</span>Baseline policy</li>
+                <li><b>M3</b><span>Week 11</span>Robustness stress test</li>
+                <li><b>M4</b><span>Week 14</span>Explanation memo &amp; live demo</li>
+              </ol>
+              <div class="table-wrap">
+                <table class="rubric">
+                  <caption>Analytic rubric (excerpt)</caption>
+                  <thead><tr><th scope="col">Criterion</th><th scope="col">Developing</th><th scope="col">Proficient</th><th scope="col">Exemplary</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Implementation</th><td>Policy trains, but results are not reproducible.</td><td>Reproducible training with documented hyperparameters and seeds.</td><td>Modular code with ablations that isolate each design choice.</td></tr>
+                    <tr><th scope="row">Experimental design</th><td>Reports a single average reward.</td><td>Compares against a baseline across multiple seeds.</td><td>Systematic stress tests (wind, noise, sensor dropout) with failure analysis.</td></tr>
+                    <tr><th scope="row">Explanation</th><td>Describes what the policy does.</td><td>Explains why, using rollouts or explainable-AI evidence.</td><td>Tailors the explanation to a non-expert and states limitations honestly.</td></tr>
+                    <tr><th scope="row">Reflection &amp; iteration</th><td>Lists problems encountered.</td><td>Links each revision to evidence.</td><td>Shows how failures reshaped the hypothesis and the next experiment.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="dossier-panel" role="tabpanel" id="panel-feedback" aria-labelledby="tab-feedback" tabindex="0">
+              <div class="panel-intro">
+                <p class="panel-kicker">Formative assessment · continuous improvement</p>
+                <h4>Collect → analyze → adjust → report back</h4>
+                <p>I treat my own teaching like a system under test: gather evidence from students often, change what the evidence says is not working, and tell students what changed and why.</p>
+              </div>
+              <div class="panel-columns">
+                <div>
+                  <ol class="loop">
+                    <li><b>Collect</b><span>Exit tickets every session; an anonymous Start / Stop / Continue survey at mid-semester.</span></li>
+                    <li><b>Analyze</b><span>Sort responses by misconception and by theme before the next class.</span></li>
+                    <li><b>Adjust</b><span>Open the next session by re-teaching the top two confusions with a fresh example.</span></li>
+                    <li><b>Report back</b><span>Share survey themes with the class: what will change, what won’t, and why.</span></li>
+                  </ol>
+                  <p class="fine">The cycle repeats every week.</p>
+                </div>
+                <figure class="handout exit-ticket">
+                  <figcaption>Exit ticket · Week 3</figcaption>
+                  <ol>
+                    <li>A detector reports 0.92 confidence on a landing pad in heavy glare. Should the UAV land? What else would you check?</li>
+                    <li>What is still muddy for you after today?</li>
+                  </ol>
+                  <span class="ticket-stamp">2 min · anonymous</span>
+                </figure>
+              </div>
+              <ul class="instruments">
+                <li><b>Peer observation</b>Invite a colleague to observe a session with one specific focus question.</li>
+                <li><b>Reflection journal</b>After each session, note what worked, what didn’t, and one change for next time.</li>
+                <li><b>Assessment audit</b>Before the term begins, check every graded task against the course outcomes.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!--
+          TEACHING RECORD: add verified entries (courses, TA roles, guest lectures, workshops, student feedback),
+          then delete these comment markers. The styles for this block are already in styles.css.
+
+        <div class="subsection" id="record">
+          <div class="subsection-head reveal">
+            <span class="subsection-num">3.4</span>
+            <h3>Teaching record</h3>
+          </div>
+          <div class="record reveal">
+            <ol class="record-list">
+              <li>
+                <span class="record-term">Term Year</span>
+                <div>
+                  <strong>Role, Course code: Course title</strong>
+                  <p>Institution · number of students · responsibilities (labs, office hours, grading, guest lecture)</p>
+                </div>
+              </li>
+            </ol>
+            <blockquote class="record-quote">
+              <p>“An anonymized quote from student evaluations or feedback.”</p>
+              <cite>Student evaluation, Term Year</cite>
+            </blockquote>
+          </div>
+        </div>
+        -->
+      </div>
+    </section>
+
+    <!-- ======================= 04 Research & publications ======================= -->
+    <section class="section alt" id="research" aria-labelledby="research-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-label"><span>04</span>Research &amp; Publications</p>
           <div>
-            <h5 class="plan-label">Learning objectives</h5>
-            <p class="fine first">By the end of class, students will be able to:</p>
-            <ol class="outcomes">
-              <li><b>Formulate</b> a UAV landing task as an MDP by naming its states, actions, rewards, and discount factor.</li>
-              <li><b>Predict</b> how a sparse versus a shaped reward changes what a learning agent does.</li>
-              <li><b>Explain</b> how an agent can exploit a careless reward, and how shaping can prevent it.</li>
+            <h2 id="research-title">Research that informs my teaching</h2>
+            <p class="section-lede">My research interests give me a practical lens for teaching modern AI through autonomous UAV and VTOL systems.</p>
+          </div>
+        </header>
+
+        <div class="research-grid">
+          <div class="reveal">
+            <h3 class="label">Research areas</h3>
+            <ol class="areas">
+              <li><span>1</span>UAV / VTOL autonomy</li>
+              <li><span>2</span>Reinforcement learning</li>
+              <li><span>3</span>Explainable AI</li>
+              <li><span>4</span>Adversarial machine learning</li>
+              <li><span>5</span>Computer vision</li>
             </ol>
           </div>
-          <div>
-            <h5 class="plan-label">Materials</h5>
-            <ul class="check-list compact">
-              <li>Two-part guided-notes handout, also posted as a fillable PDF.</li>
-              <li>Slides with a 60-second simulation clip of a drone gaming its reward.</li>
-              <li>Index cards, or a two-question LMS form, for the lecture wrapper.</li>
-              <li>A countdown timer on the projector for each activity.</li>
+          <div class="reveal">
+            <h3 class="label">Questions these areas bring to the classroom</h3>
+            <ul class="questions">
+              <li>What happens when a perception model is wrong?</li>
+              <li>How should an autonomous aircraft behave under uncertainty?</li>
+              <li>How can we explain a learned decision?</li>
+              <li>How do we evaluate robustness rather than only average performance?</li>
             </ul>
           </div>
         </div>
 
-        <ol class="cp-segments">
-          <li class="cp-seg" id="cp-seg-1">
-            <div class="cp-seg-head"><span class="cp-time">00–05</span><span class="cp-tag">Bookend</span></div>
-            <div>
-              <h5>Update your classmate</h5>
-              <p class="cp-purpose">Retrieve the previous class before adding anything new, and surface gaps early.</p>
-              <dl class="cp-roles">
-                <dt>Students</dt><dd>In pairs, Partner A has 90 seconds to explain last class’s big idea, tracking a landing pad across video frames. Partner B adds one detail A missed and writes down one open question.</dd>
-                <dt>Instructor</dt><dd>Circulates and listens for misconceptions, calls on two pairs for their questions, then bridges to today: “The drone can now see the pad. How should it decide what to do next?”</dd>
-              </dl>
-              <p class="cp-evidence"><b>Evidence</b>The questions pairs raise, and recurring gaps noted for the wrapper.</p>
-            </div>
-          </li>
-
-          <li class="cp-seg has-notes" id="cp-seg-2">
-            <div class="cp-seg-head"><span class="cp-time">05–20</span><span class="cp-tag">Overlay</span></div>
-            <div>
-              <h5>Guided notes over lecturette 1: landing as an MDP</h5>
-              <p class="cp-purpose">Give students a scaffold for the key structure while they listen, so their attention goes to ideas rather than transcription.</p>
-              <dl class="cp-roles">
-                <dt>Lecturette</dt><dd>The agent–environment loop and the MDP tuple (S, A, P, R, γ), applied to landing: altitude, velocity, pad offset, and battery as state; thrust commands as actions; wind making transitions stochastic.</dd>
-                <dt>Students</dt><dd>Fill in part 1 of the guided notes. The instructor pauses twice for 60 seconds so students can complete blanks and check them with a neighbor.</dd>
-              </dl>
-              <p class="cp-evidence"><b>Evidence</b>A quick scan of notes during each pause, and one blank answered aloud by a volunteer.</p>
-            </div>
-            <figure class="exit-ticket notes-sheet">
-              <figcaption>Guided notes · Part 1</figcaption>
-              <ol>
-                <li>An MDP is the tuple (S, A, P, R, <span class="blank" role="img" aria-label="blank"></span>).</li>
-                <li>Three useful state variables for the landing drone: <span class="blank" role="img" aria-label="blank"></span>, <span class="blank" role="img" aria-label="blank"></span>, <span class="blank" role="img" aria-label="blank"></span>.</li>
-                <li>Wind makes the transition function <span class="blank" role="img" aria-label="blank"></span> rather than deterministic.</li>
-                <li>A discount factor close to 1 means the agent values <span class="blank" role="img" aria-label="blank"></span> rewards.</li>
-              </ol>
-              <div class="sketch-box">Sketch the agent–environment loop and mark where the reward enters.</div>
-            </figure>
-          </li>
-
-          <li class="cp-seg" id="cp-seg-3">
-            <div class="cp-seg-head"><span class="cp-time">20–25</span><span class="cp-tag">Interleave</span></div>
-            <div>
-              <h5>Think-pair-share</h5>
-              <p class="cp-purpose">Apply the MDP framing to a concrete case, and set up the problem the second lecturette solves.</p>
-              <dl class="cp-roles">
-                <dt>Prompt</dt><dd>“The drone earns +100 for a safe landing and 0 for everything else. Predict what it does during its first 1,000 training episodes, and explain why.”</dd>
-                <dt>Students</dt><dd>Think alone and write a prediction (1 min), compare with a partner (2 min), then two or three randomly chosen pairs share (2 min).</dd>
-                <dt>Instructor</dt><dd>Tallies the predictions on the board (crashes, drifts randomly, learns to land) and leaves the tally up for lecturette 2.</dd>
-              </dl>
-              <p class="cp-evidence"><b>Evidence</b>Written predictions in the guided-notes margin, and the class tally.</p>
-            </div>
-          </li>
-
-          <li class="cp-seg has-notes" id="cp-seg-4">
-            <div class="cp-seg-head"><span class="cp-time">25–40</span><span class="cp-tag">Overlay</span></div>
-            <div>
-              <h5>Guided notes over lecturette 2: reward design and reward hacking</h5>
-              <p class="cp-purpose">Show why the sparse reward from the think-pair-share learns so slowly, and why a careless fix can be worse.</p>
-              <dl class="cp-roles">
-                <dt>Lecturette</dt><dd>Sparse versus shaped rewards; a 60-second clip of a drone, rewarded for being near the pad, that learns to hover just above it forever; the fix: potential-based shaping, which rewards progress without changing the optimal policy, plus a small time penalty.</dd>
-                <dt>Students</dt><dd>Fill in part 2 of the guided notes, then return to their think-pair-share prediction and mark whether it held up.</dd>
-              </dl>
-              <p class="cp-evidence"><b>Evidence</b>Corrected predictions, and a show-of-hands check after the clip: “Why doesn’t it land?”</p>
-            </div>
-            <figure class="exit-ticket notes-sheet">
-              <figcaption>Guided notes · Part 2</figcaption>
-              <ol>
-                <li>Sparse reward: the agent is rewarded only when <span class="blank" role="img" aria-label="blank"></span>.</li>
-                <li>Shaped reward: extra signal for <span class="blank" role="img" aria-label="blank"></span>.</li>
-                <li>In the clip, the drone <span class="blank" role="img" aria-label="blank"></span> instead of landing because <span class="blank" role="img" aria-label="blank"></span>.</li>
-                <li>Potential-based shaping rewards the change in <span class="blank" role="img" aria-label="blank"></span>, so the optimal policy stays the same.</li>
-                <li>Rule of thumb: reward the outcome you want, not <span class="blank" role="img" aria-label="blank"></span>.</li>
-              </ol>
-            </figure>
-          </li>
-
-          <li class="cp-seg" id="cp-seg-5">
-            <div class="cp-seg-head"><span class="cp-time">40–45</span><span class="cp-tag">Bookend</span></div>
-            <div>
-              <h5>Lecture wrapper</h5>
-              <p class="cp-purpose">Check whether what students took away matches what mattered, and build the habit of monitoring their own understanding.</p>
-              <dl class="cp-roles">
-                <dt>Students</dt><dd>On an index card, write the three most important ideas from today and one question that is still open (3 min). Then compare with the instructor’s list: circle the matches and star anything missed.</dd>
-                <dt>Instructor</dt><dd>Reveals a top three (2 min): a task becomes RL-ready once S, A, R, and γ are named; sparse rewards make learning slow, and shaping helps; an agent optimizes the reward you wrote, not the one you meant.</dd>
-              </dl>
-              <p class="cp-evidence"><b>Evidence</b>The collected cards show which ideas landed. Mismatches become the topic of the next class’s “Update your classmate”.</p>
-            </div>
-          </li>
-
-          <li class="cp-seg" id="cp-seg-6">
-            <div class="cp-seg-head"><span class="cp-time">45–50</span><span class="cp-tag flex">Flex</span></div>
-            <div>
-              <h5>Flex time</h5>
-              <p class="cp-purpose">The five activities total 45 minutes. The last five absorb transitions and overruns, so the closing wrapper is never cut.</p>
-              <dl class="cp-roles">
-                <dt>If time is short</dt><dd>Drop the second notes pause in lecturette 1, never the think-pair-share or the wrapper.</dd>
-                <dt>If time is left</dt><dd>Remind teams of the next project milestone and take individual questions.</dd>
-              </dl>
-            </div>
-          </li>
-        </ol>
+        <div class="pubs reveal">
+          <div class="pubs-head">
+            <h3>Selected publications</h3>
+            <a class="text-link" href="https://scholar.google.com/citations?user=RTR9yQcAAAAJ&amp;hl=en" target="_blank" rel="noopener">Full list on Google Scholar <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg></a>
+          </div>
+          <ol class="pubs-list">
+            <li>
+              <span class="pubs-year">2026</span>
+              <div>
+                <p class="pubs-title">Robustness Evaluation for Deep Reinforcement Learning-Based Fixed-Wing UAV Attitude Control under Adversarial Perturbations</p>
+                <p class="pubs-authors"><b>S Yasar</b>, A Alsharif, S Bhattacharyya, M Mahmoud</p>
+                <p class="pubs-venue">2026 IEEE 103rd Vehicular Technology Conference (VTC2026-Spring)</p>
+              </div>
+            </li>
+            <li>
+              <span class="pubs-year">2026</span>
+              <div>
+                <p class="pubs-title">Query-Free Adversarial Malware Generation Using Conditional Denoising Diffusion</p>
+                <p class="pubs-authors">H Mahmoud, <b>S Yasar</b>, MJ Khan, MN Mahmoud, A Alsharif</p>
+                <p class="pubs-venue">2026 IEEE 2nd International Conference on Secure IoT, Assured and Trusted…</p>
+              </div>
+            </li>
+            <li>
+              <span class="pubs-year">2025</span>
+              <div>
+                <p class="pubs-title">Assessing the Effectiveness of Supervised Learning Models in Predicting Risks of Diabetes and Cardiovascular Disease with Explainability Analysis</p>
+                <p class="pubs-authors">A Shafkat, K Parvin, <b>S Yasar</b>, MM Rahman, B Mallik, N Mumenin</p>
+                <p class="pubs-venue">International Conference on Data Science, AI and Applications</p>
+              </div>
+            </li>
+            <li>
+              <span class="pubs-year">2023</span>
+              <div>
+                <p class="pubs-title">Feature Techniques with a Custom Convolutional Model for Breast Tumor Surveillance in Mammograms</p>
+                <p class="pubs-authors">MT Mahmud, MS Islam, <b>S Yasar</b></p>
+                <p class="pubs-venue">Proceedings of Trends in Electronics and Health Informatics: TEHI 2023</p>
+              </div>
+            </li>
+            <li>
+              <span class="pubs-year">2023</span>
+              <div>
+                <p class="pubs-title">Multilevel voting models in cyber aggression detection for bangla texts</p>
+                <p class="pubs-authors"><b>S Yasar</b>, MMH Gazi, KS Alam</p>
+                <p class="pubs-venue">Applied Informatics for Industry 4</p>
+              </div>
+            </li>
+          </ol>
+        </div>
       </div>
-
-      <!--
-        TEACHING RECORD: add verified entries (courses, TA roles, guest lectures, workshops, student feedback),
-        then delete these comment markers. The styles for this block are already in styles.css.
-
-      <h3 class="subhead reveal"><span>E</span>Teaching record</h3>
-      <div class="record reveal">
-        <ol class="record-list">
-          <li>
-            <span class="record-term">Term Year</span>
-            <div>
-              <strong>Role, Course code: Course title</strong>
-              <p>Institution · number of students · responsibilities (labs, office hours, grading, guest lecture)</p>
-            </div>
-          </li>
-        </ol>
-        <blockquote class="record-quote">
-          <p>“An anonymized quote from student evaluations or feedback.”</p>
-          <cite>Student evaluation, Term Year</cite>
-        </blockquote>
-      </div>
-      -->
     </section>
 
-    <section class="section contact" id="contact">
-      <div class="contact-panel reveal">
-        <span class="panel-tag" aria-hidden="true">COMMS · CHANNEL OPEN</span>
-        <div>
-          <p class="eyebrow light">06 / Contact</p>
-          <h2>Let’s talk about teaching, AI, and autonomous aerial systems.</h2>
-        </div>
-        <div class="contact-actions">
-          <a class="contact-link" href="mailto:syasar@crimson.ua.edu">
-            <span>Email</span>
+    <!-- ======================= 05 Contact ======================= -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-label"><span>05</span>Contact</p>
+          <div>
+            <h2 id="contact-title">Let’s talk about teaching, AI, and autonomous aerial systems.</h2>
+          </div>
+        </header>
+        <div class="contact-list reveal">
+          <a class="contact-item" href="mailto:syasar@crimson.ua.edu">
+            <span><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>Email</span>
             <strong>syasar@crimson.ua.edu</strong>
           </a>
-          <a class="contact-link" href="https://scholar.google.com/citations?user=RTR9yQcAAAAJ&amp;hl=en" target="_blank" rel="noopener">
-            <span>Publications</span>
-            <strong>Google Scholar ↗</strong>
+          <a class="contact-item" href="https://scholar.google.com/citations?user=RTR9yQcAAAAJ&amp;hl=en" target="_blank" rel="noopener">
+            <span><svg class="icon" aria-hidden="true"><use href="#i-book" /></svg>Publications</span>
+            <strong>Google Scholar <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg></strong>
           </a>
-          <div class="contact-link static">
-            <span>Current role</span>
-            <strong>PhD Student • Computer Science</strong>
+          <div class="contact-item">
+            <span><svg class="icon" aria-hidden="true"><use href="#i-cap" /></svg>Current role</span>
+            <strong>PhD Student, Computer Science, The University of Alabama</strong>
           </div>
         </div>
       </div>
@@ -775,9 +808,10 @@
   </main>
 
   <footer class="footer">
-    <p>© <span id="year"></span> Samin Yasar. Teaching Portfolio.</p>
-    <span class="footer-status" aria-hidden="true"><i></i>All systems nominal</span>
-    <a href="#top">Back to top ↑</a>
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Samin Yasar · Teaching Portfolio<span class="footer-updated" id="lastUpdated"></span></p>
+      <a href="#top">Back to top</a>
+    </div>
   </footer>
 
   <script src="vendor/motion.js"></script>
