@@ -305,9 +305,6 @@ h1 span {
 }
 .waypoint-b { animation-delay: .7s; }
 .waypoint-c { animation-delay: 1.4s; }
-.flying-vtol { fill: var(--crimson); filter: drop-shadow(0 5px 7px rgba(85, 22, 34, .18)); }
-.flying-vtol .rotor { fill: none; stroke: rgba(var(--crimson-rgb), .58); stroke-width: 1.3; animation: rotorBlink .6s linear infinite; }
-.flying-vtol .rotor-2 { animation-delay: .3s; }
 .flight-label {
   position: absolute;
   color: rgba(var(--ink-rgb), .34);
@@ -446,31 +443,6 @@ h1 span {
 .item-4 { bottom: 13%; right: 25%; }
 .item-5 { bottom: 20%; left: 12%; }
 .research-note { max-width: 850px; margin: 0 auto; text-align: center; color: var(--muted); font-size: 1.05rem; }
-
-.uav-orbit-track {
-  position: absolute;
-  z-index: 4;
-  width: 452px;
-  height: 452px;
-  border-radius: 50%;
-  animation: uavOrbit 18s linear infinite;
-  pointer-events: none;
-}
-.uav-orbit-icon {
-  position: absolute;
-  top: -7px;
-  left: calc(50% - 24px);
-  width: 49px;
-  height: 28px;
-  padding: 5px;
-  border: 1px solid rgba(var(--crimson-rgb), .20);
-  border-radius: 999px;
-  background: var(--surface-strong);
-  box-shadow: 0 7px 20px rgba(43,31,34,.10);
-  animation: counterOrbit 18s linear infinite;
-}
-.uav-orbit-icon svg { width: 100%; height: 100%; fill: var(--crimson); }
-.uav-orbit-icon circle { fill: none; stroke: rgba(var(--crimson-rgb), .6); stroke-width: 1.4; }
 
 /* =========================================================
    Evidence of teaching practice
@@ -653,19 +625,6 @@ h1 span {
   top: 33px;
   border-top: 2px dashed rgba(var(--crimson-rgb), .32);
 }
-.fp-drone {
-  position: absolute;
-  top: 21px;
-  left: 0;
-  z-index: 2;
-  width: 26px;
-  height: 26px;
-  animation: fpFly 11s ease-in-out infinite alternate;
-}
-.fp-drone svg { width: 100%; height: 100%; overflow: visible; animation: fpSpin 11s ease-in-out infinite alternate; }
-.fp-drone path, .cp-drone path { stroke: var(--crimson); stroke-width: 2; }
-.fp-drone circle, .cp-drone circle { fill: var(--surface-solid); stroke: var(--crimson); stroke-width: 1.4; }
-.fp-drone rect, .cp-drone rect { fill: var(--crimson); }
 .flight-plan { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 0; padding: 0; list-style: none; }
 .flight-plan li { position: relative; margin-top: 30px; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
 .flight-plan li::before {
@@ -790,8 +749,6 @@ h1 span {
   top: 12px;
   border-top: 2px dashed rgba(var(--crimson-rgb), .3);
 }
-.cp-drone { position: absolute; top: 0; left: 0; z-index: 2; width: 26px; height: 26px; animation: fpFly 16s linear infinite; }
-.cp-drone svg { width: 100%; height: 100%; overflow: visible; animation: fpSpin 3s linear infinite; }
 .cp-track { display: grid; grid-template-columns: 5fr 15fr 5fr 15fr 5fr 5fr; gap: 6px; min-height: 190px; }
 .cp-block {
   display: flex;
@@ -955,25 +912,14 @@ h1 span {
   pointer-events: none;
 }
 
-.drone-cursor, .drone-cursor * { cursor: none !important; }
+.target-cursor, .target-cursor * { cursor: none !important; }
 .cursor-layer { position: fixed; inset: 0; z-index: 4000; pointer-events: none; opacity: 0; transition: opacity .3s ease; }
 .cursor-layer.is-visible { opacity: 1; }
-.cursor-trail { position: absolute; inset: 0; width: 100%; height: 100%; }
-.cursor-drone, .cursor-reticle, .cursor-readout, .cursor-lock { position: absolute; left: 0; top: 0; will-change: transform; }
+.cursor-reticle, .cursor-readout, .cursor-lock { position: absolute; left: 0; top: 0; will-change: transform; }
 /* A thin halo in the page color keeps the crimson cursor visible over crimson panels. */
-.cursor-drone { width: 48px; height: 48px; margin: -24px 0 0 -24px; filter: drop-shadow(0 0 1px var(--paper)) drop-shadow(0 8px 10px rgba(var(--crimson-rgb), .25)); }
 .cursor-reticle span, .cursor-lock i { filter: drop-shadow(0 0 1px var(--paper)) drop-shadow(0 0 1px var(--paper)); }
 .cursor-readout { text-shadow: 0 0 2px var(--paper), 0 0 2px var(--paper); }
 .cursor-ping { box-shadow: 0 0 0 1px rgba(var(--ink-rgb), .08); }
-.cursor-drone svg { width: 100%; height: 100%; overflow: visible; }
-.cd-arm { stroke: var(--ink); stroke-width: 2.8; stroke-linecap: round; }
-.cd-disc { fill: rgba(var(--crimson-rgb), .1); stroke: rgba(var(--crimson-rgb), .5); stroke-width: 1; }
-.cd-hub { fill: var(--ink); }
-.cd-port { fill: #ff4d5e; animation: ledBlink 1.2s steps(2, jump-none) infinite; }
-.cd-starboard { fill: #2fd08d; animation: ledBlink 1.2s steps(2, jump-none) infinite .6s; }
-.cd-blade path { stroke: var(--crimson); stroke-width: 2.2; stroke-linecap: round; }
-.cd-body { fill: var(--crimson); }
-.cd-nose { fill: var(--ink); }
 
 .cursor-reticle { width: 22px; height: 22px; margin: -11px 0 0 -11px; }
 .cursor-reticle span {
@@ -1061,10 +1007,6 @@ h1 span {
   0%, 100% { transform: scale(.8); opacity: .45; }
   50% { transform: scale(1.45); opacity: 1; }
 }
-@keyframes rotorBlink {
-  0%, 100% { opacity: .35; transform: scaleX(.7); }
-  50% { opacity: 1; transform: scaleX(1.35); }
-}
 @keyframes telemetryPulse {
   0% { box-shadow: 0 0 0 0 rgba(var(--signal-rgb), .4); }
   70% { box-shadow: 0 0 0 9px rgba(var(--signal-rgb), 0); }
@@ -1072,8 +1014,6 @@ h1 span {
 }
 @keyframes orbitRing { to { transform: rotate(360deg); } }
 @keyframes orbitRingReverse { to { transform: rotate(-360deg); } }
-@keyframes uavOrbit { to { transform: rotate(360deg); } }
-@keyframes counterOrbit { to { transform: rotate(-360deg); } }
 @keyframes routeFlow { to { stroke-dashoffset: -38; } }
 @keyframes hover { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
 @keyframes ledBlink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
@@ -1082,8 +1022,6 @@ h1 span {
 @keyframes panelScan { from { background-position: 0 -140px; } to { background-position: 0 calc(100% + 140px); } }
 @keyframes ticker { to { transform: translateX(-50%); } }
 @keyframes panelIn { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: none; } }
-@keyframes fpFly { from { left: 0; } to { left: calc(100% - 26px); } }
-@keyframes fpSpin { from { rotate: 0deg; } to { rotate: 360deg; } }
 @keyframes stepIn { from { opacity: 0; translate: -8px 0; } to { opacity: 1; translate: none; } }
 @keyframes barFill { to { transform: scaleX(1); } }
 @keyframes preflightOut { to { transform: translateY(-100%); visibility: hidden; } }
@@ -1109,7 +1047,7 @@ h1 span {
   .flight-plan { grid-template-columns: repeat(2, 1fr); }
   .flight-plan li { margin-top: 0; }
   .flight-plan-wrap { padding-top: 0; }
-  .flight-plan-wrap::before, .flight-plan li::before, .fp-drone { display: none; }
+  .flight-plan-wrap::before, .flight-plan li::before { display: none; }
   .milestones { grid-template-columns: repeat(2, 1fr); }
   .milestones li::after { display: none; }
   .instruments { grid-template-columns: 1fr; }
@@ -1117,7 +1055,7 @@ h1 span {
   .hud-link { margin-left: 0; }
   .teaching-video { grid-template-columns: 1fr; }
   .cp-timeline { padding-top: 0; }
-  .cp-timeline::before, .cp-drone, .cp-scale { display: none; }
+  .cp-timeline::before, .cp-scale { display: none; }
   .cp-track { grid-template-columns: 1fr; min-height: 0; }
   .cp-block.overlay { flex-direction: row; }
   .cp-block.overlay .cp-layer:first-child { border-radius: 14px 0 0 14px; }
@@ -1155,7 +1093,6 @@ h1 span {
   .flight-scene { inset: 4% -28% 55% -32%; opacity: .36; }
   .flight-label { display: none; }
   .uav-telemetry { top: 15%; right: -8px; transform: scale(.88); transform-origin: right top; }
-  .uav-orbit-track { width: 385px; height: 385px; }
   .dossier-bar span:last-child { display: none; }
   .run-sheet li { grid-template-columns: 50px 1fr; }
   .run-sheet em { grid-column: 2; justify-self: start; }
@@ -1173,7 +1110,7 @@ h1 span {
   animation-iteration-count: 1 !important;
   transition-duration: .001ms !important;
 }
-:root[data-motion="off"] .flying-vtol, :root[data-motion="off"] .fp-drone, :root[data-motion="off"] .cp-drone, :root[data-motion="off"] .portrait-scan { display: none; }
+:root[data-motion="off"] .portrait-scan { display: none; }
 :root[data-motion="off"] .reveal { opacity: 1; translate: none; }
 
 /* Without JavaScript, fall back to the OS preference directly. */

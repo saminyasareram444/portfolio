@@ -3,20 +3,20 @@
 A responsive static teaching portfolio focused on Computer Science, autonomous UAV/VTOL systems, reinforcement learning, explainable AI, adversarial machine learning, and computer vision.
 
 ## Files
-- `index.html` — site content, inline UAV/VTOL SVG elements, and the teaching dossier
-- `styles.css` — responsive layout, light/dark themes, and UAV/VTOL animations
-- `script.js` — navigation, drone cursor, swarm background, dossier tabs, and HUD telemetry
+- `index.html` — site content, the hero flight-path graphic, and the teaching dossier
+- `styles.css` — responsive layout, light/dark themes, and HUD-style animations
+- `script.js` — navigation, targeting cursor, map background, dossier tabs, and HUD telemetry
 - `assets/samin-yasar.webp` — portrait image
 
-## UAV / VTOL motion features
-- **Drone cursor**: a quadcopter follows the pointer with spring physics, banks and pitches into turns, spins its rotors faster with speed, and leaves a dotted flight trail. Hovering a link, button, or card puts "target lock" brackets around it, and clicking sends a sonar ping.
-- **Swarm background**: a map grid and terrain contours scroll with parallax, a radar sweep lights up drones as it passes, and a UAV swarm flies waypoint missions with mesh links. The drones scatter away from the cursor drone.
+## UAV-themed motion features
+- **Targeting cursor**: a crosshair with a live X/Y readout. Hovering a link, button, or card puts "target lock" brackets around it, and clicking sends a sonar ping.
+- **Map background**: a map grid and terrain contours scroll with parallax under a slow radar sweep.
 - **Pre-flight intro**: a short systems-check overlay, shown once per browser session (click or press any key to skip).
-- **HUD details**: live heading, altitude (based on scroll), and Central Time telemetry in the hero; a side altimeter on wide screens; a scrolling ticker band; decoding section labels; tilt-and-glare cards; and magnetic buttons.
-- Animated VTOL following a flight path in the hero, and an orbiting UAV in the research section.
+- **HUD details**: live heading (following the pointer's direction), altitude (based on scroll), and Central Time telemetry in the hero; a side altimeter on wide screens; a scrolling ticker band; decoding section labels; tilt-and-glare cards; and magnetic buttons.
+- A dashed flight path with perception → decision → control waypoints in the hero, and rotating orbit rings in the research section.
 
 ## Motion and accessibility
-- If the visitor's OS asks for reduced motion, animations start **off**: the background becomes a still map, and the drone cursor tracks the pointer directly, with no inertia, trail, or spinning rotors.
+- If the visitor's OS asks for reduced motion, animations start **off**: the background becomes a still map, and the target-lock brackets snap into place instead of gliding.
 - The drone button in the header turns animations on or off, and the choice is saved in the browser.
 - On Windows, "Settings → Accessibility → Visual effects → Animation effects" controls the OS preference.
 - The custom cursor is used only on devices with a mouse; touch devices keep native behavior.
