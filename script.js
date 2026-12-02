@@ -78,9 +78,38 @@ function scramble(element) {
   requestAnimationFrame(frame);
 }
 
+// A margin, not a ratio threshold, so very tall blocks still reveal on phones.
+const REVEAL_MARGIN = '0px 0px -12% 0px';
+const EASE_OUT = [0.22, 1, 0.36, 1];
+
+function revealWithMotion(element) {
+  if (!motionOn) {
+    element.classList.add('visible');
+    return;
+  }
+  // Stagger siblings that reveal together (bento cells, evidence cards, principles), capped so late items aren't slow.
+  const siblings = [...element.parentElement.children].filter((child) => child.classList.contains('reveal'));
+  const delay = Math.min(Math.max(siblings.indexOf(element), 0), 6) * 0.06;
+  window.Motion.animate(element, { opacity: [0, 1], translate: ['0 24px', '0 0'] }, { duration: 0.6, delay, ease: EASE_OUT })
+    .finished.then(() => element.classList.add('visible'));
+}
+
 function startReveals() {
   if (revealsStarted) return;
   revealsStarted = true;
+
+  if (window.Motion && motionOn) {
+    root.classList.add('motion-reveal');
+    document.querySelectorAll('.reveal').forEach((element) => {
+      window.Motion.inView(element, () => {
+        revealWithMotion(element);
+        element.querySelectorAll('.eyebrow').forEach(scramble);
+      }, { margin: REVEAL_MARGIN });
+    });
+    return;
+  }
+
+  // Fallback without Motion (or with animations off): CSS transitions on the .visible class.
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
@@ -88,7 +117,7 @@ function startReveals() {
       if (motionOn) entry.target.querySelectorAll('.eyebrow').forEach(scramble);
       observer.unobserve(entry.target);
     });
-  }, { rootMargin: '0px 0px -12% 0px' }); // a margin, not a ratio threshold, so very tall blocks still reveal on phones
+  }, { rootMargin: REVEAL_MARGIN });
 
   document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 }
@@ -250,6 +279,41 @@ if (teachingVideo) {
   markChapter();
 }
 
+/* ---------- Class-plan timeline ---------- */
+function initClassTimeline() {
+  const list = document.querySelector('.cp-segments');
+  if (!list) return;
+  const segments = [...list.querySelectorAll('.cp-seg')];
+
+  function showComplete() {
+    list.style.removeProperty('--progress');
+    segments.forEach((segment) => segment.classList.add('is-reached'));
+  }
+
+  if (!window.Motion) {
+    showComplete();
+    return;
+  }
+
+  // Draw the rail as the list scrolls past the lower part of the viewport, and fill each marker the line reaches.
+  window.Motion.scroll((progress) => {
+    if (!motionOn) {
+      showComplete();
+      return;
+    }
+    list.style.setProperty('--progress', progress.toFixed(4));
+    const height = list.offsetHeight || 1;
+    segments.forEach((segment) => {
+      segment.classList.toggle('is-reached', (segment.offsetTop + 14) / height <= progress + 0.001);
+    });
+  }, { target: list, offset: ['start 75%', 'end 75%'] });
+
+  if (!motionOn) showComplete();
+  motionListeners.push(() => { if (!motionOn) showComplete(); });
+}
+
+initClassTimeline();
+
 /* ---------- Card tilt + magnetic buttons ---------- */
 if (finePointer) {
   document.querySelectorAll('[data-tilt]').forEach((card) => {
@@ -288,7 +352,7 @@ function initTargetingCursor() {
   const readout = document.getElementById('cursorReadout');
   const lock = document.getElementById('cursorLock');
   const lockLabel = document.getElementById('cursorLockLabel');
-  const TARGETS = 'a, button, .topic-card, .evidence-card, .orbit-item';
+  const TARGETS = 'a, button, .bento-cell, .evidence-card, .orbit-item';
   const state = { frame: 0, target: null, active: false, lastX: pointer.x, lastY: pointer.y };
   const box = { x: 0, y: 0, w: 0, h: 0 };
 

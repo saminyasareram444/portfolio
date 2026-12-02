@@ -385,14 +385,42 @@ h1 span {
 .check-list.compact li { padding: 9px 0 9px 26px; font-size: .92rem; color: var(--ink-soft); }
 
 .teaching { border-top: 1px solid var(--line); }
-.card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.topic-card { min-height: 290px; display: flex; flex-direction: column; padding: 28px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); }
-.topic-card:hover { box-shadow: 0 20px 45px rgba(40,30,30,.08); border-color: rgba(var(--crimson-rgb), .35); }
-.card-index { color: var(--crimson); font-family: var(--font-mono); font-weight: 700; font-size: .76rem; letter-spacing: .12em; }
-.topic-card h3 { margin: auto 0 12px; font-size: 1.42rem; line-height: 1.15; }
-.topic-card p { margin-bottom: 0; color: var(--muted); }
-.accent-card { background: var(--crimson); color: white; border-color: var(--crimson); }
-.accent-card .card-index, .accent-card p { color: #f8d7de; }
+
+/* Bento layout adapted from "Feature 10" by Mohammad Shehadeh (Hirael, MIT License):
+   a large quote beside two metrics, then the signature area and the remaining topics. */
+.bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.bento-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(23, 23, 23, .04);
+  transition: border-color .25s ease;
+}
+.bento-cell:hover { border-color: var(--line-strong); }
+.bento-kicker { margin: 0; color: var(--muted); font: 600 .7rem/1.4 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
+.bento-quote { grid-column: span 4; grid-row: span 2; }
+.bento-quote blockquote { flex: 1; margin: 0; color: var(--ink); font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.3; letter-spacing: -.01em; }
+.bento-by { display: flex; align-items: center; gap: 12px; margin-top: auto; }
+.bento-avatar { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--chip); color: var(--ink); font-size: .8rem; font-weight: 800; }
+.bento-by cite { display: block; font-size: .92rem; font-style: normal; font-weight: 700; }
+.bento-by small { display: block; color: var(--muted); font: 600 .66rem/1.5 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+.bento-metric { grid-column: span 2; }
+.bento-value { margin: 0; color: var(--ink); font-size: clamp(2.6rem, 4vw, 3.4rem); font-weight: 800; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.bento-caption { margin: 0; color: var(--muted); font-size: .9rem; }
+.bento-feature { grid-column: span 6; }
+.bento-feature-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.bento-feature h3 { margin: 6px 0 0; font-size: 1.5rem; letter-spacing: -.02em; }
+.bento-feature > p { margin: 0; max-width: 640px; color: var(--muted); }
+.bento-action { flex-shrink: 0; padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 10px; font-size: .84rem; font-weight: 700; text-decoration: none; white-space: nowrap; transition: border-color .2s ease, color .2s ease; }
+.bento-action:hover { border-color: var(--crimson); color: var(--crimson); }
+.bento-list { grid-column: span 6; }
+.bento-list ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.bento-list strong { display: block; margin-bottom: 6px; font-size: .95rem; line-height: 1.3; }
+.bento-list span { display: block; color: var(--muted); font-size: .88rem; line-height: 1.55; }
 
 .philosophy { padding-top: 40px; }
 .philosophy-panel, .contact-panel { position: relative; overflow: hidden; isolation: isolate; }
@@ -443,6 +471,19 @@ h1 span {
 .item-4 { bottom: 13%; right: 25%; }
 .item-5 { bottom: 20%; left: 12%; }
 .research-note { max-width: 850px; margin: 0 auto; text-align: center; color: var(--muted); font-size: 1.05rem; }
+
+.pubs { max-width: 900px; margin: 64px auto 0; }
+.pubs-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.pubs-head h3 { margin: 0; font-size: 1.3rem; letter-spacing: -.02em; }
+.pubs-scholar { color: var(--crimson); font-size: .9rem; font-weight: 700; text-decoration: none; }
+.pubs-scholar:hover { text-decoration: underline; }
+.pubs-list { margin: 0; padding: 0; list-style: none; }
+.pubs-list li { display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.pubs-year { color: var(--crimson); font: 700 .8rem/1.7 var(--font-mono); font-variant-numeric: tabular-nums; }
+.pubs-title { margin: 0 0 4px; font-weight: 700; line-height: 1.4; }
+.pubs-authors { margin: 0; color: var(--ink-soft); font-size: .9rem; }
+.pubs-authors b { color: var(--ink); }
+.pubs-venue { margin: 2px 0 0; color: var(--muted); font-size: .86rem; font-style: italic; }
 
 /* =========================================================
    Evidence of teaching practice
@@ -781,20 +822,46 @@ h1 span {
 .cp-legend .lecture::before { border: 1px solid rgba(var(--signal-rgb), .5); background: rgba(var(--signal-rgb), .16); }
 .cp-legend .flex::before { border: 1px dashed var(--line-strong); }
 
-.cp-segments { display: grid; gap: 14px; margin: 42px 0 0; padding: 0; list-style: none; }
+/* Segment details as a vertical timeline: times on the left, a rail with one marker per segment,
+   and a crimson progress line that script.js draws with Motion as the list scrolls into view. */
+.cp-segments { position: relative; display: grid; margin: 48px 0 0; padding: 0; list-style: none; }
+.cp-segments::before, .cp-segments::after {
+  content: "";
+  position: absolute;
+  left: 123px;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  border-radius: 2px;
+}
+.cp-segments::before { background: var(--line); }
+.cp-segments::after { background: var(--crimson); transform: scaleY(var(--progress, 1)); transform-origin: top; }
 .cp-seg {
+  position: relative;
   display: grid;
   grid-template-columns: 104px 1fr;
-  gap: 24px;
-  padding: 24px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: var(--surface);
+  column-gap: 40px;
+  padding: 6px 0 40px;
   scroll-margin-top: 110px;
-  transition: border-color .3s ease, box-shadow .3s ease;
 }
+.cp-seg:last-child { padding-bottom: 6px; }
+.cp-seg::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 117px;
+  top: 7px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface-solid);
+  transition: border-color .3s ease, background .3s ease, box-shadow .3s ease;
+}
+.cp-seg.is-reached::before { border-color: var(--crimson); background: var(--crimson); box-shadow: 0 0 0 5px rgba(var(--crimson-rgb), .14); }
 .cp-seg.has-notes { grid-template-columns: 104px 1fr minmax(240px, 300px); }
-.cp-seg:target { border-color: var(--crimson); box-shadow: 0 0 0 4px rgba(var(--crimson-rgb), .12); }
+.cp-seg:target h5 { color: var(--crimson); }
+.cp-seg:target::before { box-shadow: 0 0 0 7px rgba(var(--crimson-rgb), .22); }
 .cp-seg-head { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .cp-time { color: var(--crimson); font: 700 1.05rem/1 var(--font-mono); font-variant-numeric: tabular-nums; }
 .cp-tag { padding: 4px 9px; border-radius: 999px; background: rgba(var(--crimson-rgb), .08); color: var(--crimson); font: 700 .62rem/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
@@ -853,6 +920,8 @@ h1 span {
    ========================================================= */
 .js .reveal { opacity: 0; translate: 0 24px; transition: opacity .7s ease, translate .7s ease; }
 .js .reveal.visible { opacity: 1; translate: none; }
+/* When Motion drives the reveals (script.js adds .motion-reveal), CSS transitions stay out of its way. */
+.motion-reveal .reveal { transition-property: none; }
 
 [data-tilt], .js [data-tilt] {
   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
@@ -869,9 +938,8 @@ h1 span {
   opacity: 0;
   transition: opacity .3s ease;
 }
-.topic-card { position: relative; }
-.accent-card[data-tilt]::before { background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .2), transparent 45%); }
 [data-tilt]:hover::before { opacity: 1; }
+.motion-reveal [data-tilt] { transition-property: transform, box-shadow, border-color; }
 
 /* =========================================================
    Pre-flight intro (shown once per session)
@@ -1039,7 +1107,9 @@ h1 span {
   .hero, .about-grid, .philosophy-panel, .contact-panel, .panel-columns, .panel-columns.lesson-columns, .record { grid-template-columns: 1fr; }
   .hero { padding-top: 70px; grid-template-rows: auto; }
   .portrait-wrap { justify-self: start; width: min(82%, 460px); }
-  .card-grid { grid-template-columns: repeat(2, 1fr); }
+  .bento-quote { grid-column: span 6; grid-row: auto; }
+  .bento-metric { grid-column: span 3; }
+  .bento-list ul { grid-template-columns: repeat(2, 1fr); }
   .principles-grid { grid-template-columns: repeat(2, 1fr); }
   .philosophy-panel, .contact-panel { padding: 42px; }
   .flight-scene { inset: 0 -8% 40%; opacity: .52; }
@@ -1062,7 +1132,9 @@ h1 span {
   .cp-block.overlay .cp-layer:last-child { border-radius: 0 14px 14px 0; }
   .cp-block.overlay .cp-layer + .cp-layer { border-top: 1px solid rgba(var(--signal-rgb), .4); border-left: 0; }
   .cp-legend { margin-bottom: 34px; }
-  .cp-seg, .cp-seg.has-notes { grid-template-columns: 1fr; gap: 16px; }
+  .cp-segments::before, .cp-segments::after { left: 6px; }
+  .cp-seg, .cp-seg.has-notes { grid-template-columns: 1fr; gap: 14px; padding-left: 36px; }
+  .cp-seg::before { left: 0; top: 4px; }
   .cp-seg-head { flex-direction: row; align-items: center; }
 }
 
@@ -1077,8 +1149,10 @@ h1 span {
   .portrait-wrap { width: 94%; }
   .portrait-note { left: 10px; right: 10px; justify-content: center; }
   .hud-strip { gap: 6px 18px; font-size: .66rem; }
-  .card-grid, .principles-grid, .evidence-grid, .flight-plan, .milestones { grid-template-columns: 1fr; }
-  .topic-card { min-height: 230px; }
+  .principles-grid, .evidence-grid, .flight-plan, .milestones, .bento-list ul { grid-template-columns: 1fr; }
+  .bento-cell { padding: 22px; }
+  .bento-feature-head { flex-direction: column; }
+  .pubs-list li { grid-template-columns: 1fr; gap: 4px; }
   .philosophy-panel, .contact-panel { padding: 52px 24px 30px; border-radius: 24px; }
   .panel-tag { top: 20px; left: 24px; right: auto; }
   .research-orbit { min-height: 610px; }
@@ -1097,7 +1171,6 @@ h1 span {
   .run-sheet li { grid-template-columns: 50px 1fr; }
   .run-sheet em { grid-column: 2; justify-self: start; }
   .record-list li { grid-template-columns: 1fr; gap: 4px; }
-  .cp-seg { padding: 20px; }
   .cp-roles { grid-template-columns: 1fr; gap: 2px; }
   .cp-roles dd + dt { margin-top: 10px; }
   .footer { padding: 20px; flex-direction: column; align-items: flex-start; gap: 12px; }
